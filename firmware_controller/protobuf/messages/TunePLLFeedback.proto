@@ -1,0 +1,26 @@
+/** Definition of the TunePLLFeedbackRequest and TunePLLFeedbackResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The TunePLLFeedbackRequest message is used to configure the parameters used
+ * to apply a step in the PLL system. The first parameter represents the
+ * operation mode of the PLL, the second the control loop used. The third
+ * parameter represents the step period and the fourth the step amplitude. If
+ * the operation mode of the PLL system is constant drive the unit of the range
+ * parameter will be [degree], otherwise [mV] */
+message TunePLLFeedbackRequest {
+  namoenums.PLLControlModeType controlMode = 1;
+  namoenums.IdOfPLLLoop controlLoop = 2;
+  double period = 3;
+  double range = 4;
+}
+
+/* The TunePLLFeedbackResponse message contains status of request and the
+ * current values of controller for each TunePLLFeedbackRequest parameters. */
+message TunePLLFeedbackResponse {
+  namoenums.ProtocolStatus status = 1;
+  TunePLLFeedbackRequest request = 2;
+}

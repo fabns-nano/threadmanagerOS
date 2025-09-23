@@ -1,0 +1,10 @@
+/** Definition of the Version message. */
+syntax = "proto3";
+package NamoComm;
+
+/* This message defines the Semantic Versioning Specification. */
+message Version {
+  uint32 version_major = 1;
+  uint32 version_minor = 2;
+  string version_patch = 3;
+}

@@ -1,0 +1,92 @@
+M	.gitignore
+A	.vscode/c_cpp_properties.json
+A	.vscode/launch.json
+A	.vscode/settings.json
+M	CMakeLists.txt
+D	Dockerfile
+D	config/global.yaml
+A	config/gpio_pins.cfg
+D	config/gpio_pins.yaml
+R100	config/grpc_server.cfg	config/grpc.cfg
+D	config/rules.yaml
+D	docs/diags/protos.mermaid
+D	docs/diags/sketch.mermaid
+M	include/async_component.h
+D	include/command.h
+D	include/command_tree.h
+D	include/commander.h
+M	include/communication_thread.h
+D	include/components.h
+A	include/dependency_injector.h
+D	include/device_manager.h
+D	include/device_manager_impl.h
+R100	onholdh/exceptions.h	include/exceptions.h
+A	include/fifo_thread.h
+D	include/gpio.h
+R074	onholdh/gpiod_driver.h	include/gpiod_driver.h
+D	include/graph.h
+D	include/graph_rules.h
+M	include/grpc_receiver_thread.h
+M	include/grpc_transmitter_thread.h
+D	include/misc/concurrent_queues.h
+D	include/misc/enums.h
+D	include/npipe_thread.h
+D	include/pico_motor_driver.h
+D	include/stepper_motor.h
+M	include/thread_pool.h
+D	include/tree.h
+D	onholdcpp/device_manager_mock.cpp
+A	protobuf/data_structures/CalibrationValue.proto
+M	protobuf/enumerations/namoenumerations.proto
+M	protobuf/messages/CalibrationValues.proto
+M	protobuf/messages/MoveElement.proto
+M	protobuf/messages/SetPLLPIController.proto
+M	protobuf/messages/TipApproach.proto
+D	protobuf/tests/all_protos.grpc.pb.cc
+D	protobuf/tests/all_protos.grpc.pb.h
+D	protobuf/tests/all_protos.pb.cc
+D	protobuf/tests/all_protos.pb.h
+D	protobuf/tests/all_protos.proto
+R097	protobuf/services/Generic.proto	protobuf/tests/generic_command.proto
+M	readme
+M	scripts/cmake_builds.sh
+M	scripts/fwdebug.sh
+M	scripts/fwrun.sh
+D	scripts/pilzesammeln.sh
+M	scripts/process.pid
+R100	scripts/readme.txt	scripts/readme
+R100	docs/diags/graph.mermaid	scripts/test_grpcserver_run.sh
+M	src/async_component.cpp
+D	src/command.cpp
+D	src/command_tree.cpp
+D	src/commander.cpp
+D	src/communication_thread.cpp
+D	src/components.cpp
+A	src/components/fifo_thread.cpp
+A	src/components/grpc_receiver_thread.cpp
+A	src/components/grpc_transmitter_thread.cpp
+D	src/components/npipe_thread.cpp
+A	src/dependency_injector.cpp
+D	src/device_manager_impl.cpp
+R100	docs/diags/tree.mermaid	src/exceptions.cpp
+D	src/gpio.cpp
+R097	onholdcpp/gpio_driver.cpp	src/gpio_driver.cpp
+D	src/graph_rules.cpp
+D	src/grpc_receiver_thread.cpp
+D	src/grpc_transmitter_thread.cpp
+M	src/main.cpp
+D	src/pico_motor_driver.cpp
+D	src/stepper_motor.cpp
+M	src/thread_pool.cpp
+D	tee
+D	tests/CMakeLists.txt
+A	tests/grpc/grpc_client.cpp
+A	tests/grpc/grpc_server.cpp
+R100	tests/run_grpc_server.sh	tests/grpc/run_grpc_server.sh
+D	tests/readme
+M	tests/ros/include/thread_manager_ros/thread_manager.h
+M	tests/ros/source/thread_manager.cpp
+D	tests/rules.cpp
+D	tests/rulesMakefile
+D	tests/validations/grpc_move_client.cpp
+A	thread_manager.code-workspace

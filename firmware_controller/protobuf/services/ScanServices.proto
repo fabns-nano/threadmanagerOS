@@ -1,0 +1,82 @@
+/** Definition of a set of services to scan table movement and scan
+ * procedures.*/
+
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "CalibrationValues.proto";
+import "MoveElement.proto";
+import "SetScan.proto";
+import "StartFinishExperiment.proto";
+import "StreamExperimentData.proto";
+import "StartFinishStream.proto";
+import "StreamRawData.proto";
+
+service ScanService {
+  /*  This service processes a MoveElementRequest message to move the scan table
+   * (based on the field IdOfDevices). This service returns a
+   * MoveElementResponse which is the received message (MoveElementRequest)
+   * updated. */
+  rpc moveElement(MoveElementRequest) returns(MoveElementResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * moveElement made previously. */
+  rpc responseMoveElement(MoveElementResponse) returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StartFinishExperimentRequest to start, pause or
+   * stop an experiment. This service returns a StartFinishExperimentResponse
+   * which is the received message (StartFinishExperimentRequest) updated.*/
+  rpc startFinishExperiment(StartFinishExperimentRequest)
+      returns(StartFinishExperimentResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * startFinishExperiment made previously. */
+  rpc responseStartFinishExperiment(StartFinishExperimentResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SetScanRequest message to configure a
+   * scanning procedure. This service returns a SetScanResponse which is the
+   * received message (SetScanRequest) updated with the parameters which were
+   * actually used based on general hardware restrictions.*/
+  rpc setScan(SetScanRequest) returns(SetScanResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setScan made previously. */
+  rpc responseScan(SetScanResponse) returns(google.protobuf.Empty) {}
+
+  /*  This service processes a CalibrationValuesRequest
+   * message to send the scan calibration data to the controller. This may be
+   * used to calibrate the scan table. The details of this calibration may be
+   * defined by the scan table driver. This service returns a
+   * CalibrationValuesResponse which is the received message
+   * (CalibrationValuesResponse) updated.*/
+  rpc setCalibrationValues(CalibrationValuesRequest)
+      returns(CalibrationValuesResponse) {}
+  /* This service processes a getCalibrationValuesRequest message to get the
+   * calibration data of the controller. */
+  rpc getCalibrationValues(CalibrationValuesRequest)
+      returns(CalibrationValuesResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * getCalibrationValues made previously. */
+  rpc responseCalibrationValues(CalibrationValuesResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StreamExperimentData
+   * message that contains a stream with the flux of data related to the current
+   * experiment.*/
+  rpc sendStreamExperimentData(StreamExperimentData)
+      returns(google.protobuf.Empty) {}
+  /* This service processes a StartFinishStreamRequest message to enable the
+   * Microscope component access to the data streams for objective position.
+   * This service returns a StartFinishStreamResponse which is the received
+   * message (StartFinishStreamRequest) updated. */
+  rpc startFinishStream(StartFinishStreamRequest)
+      returns(StartFinishStreamResponse) {}
+  /* This service processes a message sent by the controller in response to a
+   * startFinishStream made previously. */
+  rpc responseStartFinishStream(StartFinishStreamResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StreamRawData message
+   * that contains a stream with the flux of data monitored in real time, In
+   * this case, the current scan table position.*/
+  rpc sendStreamRawData(StreamRawData) returns(google.protobuf.Empty) {}
+}

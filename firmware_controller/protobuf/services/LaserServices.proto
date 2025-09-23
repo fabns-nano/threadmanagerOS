@@ -1,0 +1,37 @@
+/* Definition of the LaserService to handle ON/OFF state, shutter and
+ * intensity control for laser excitation.
+ */
+
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "OnOffDevice.proto";
+import "SetDensityFilter.proto";
+
+service LaserService {
+  /*  This service processes an OnOffDeviceRequest message to turn
+   * on or turn off the Laser(based on the IdOfDevice field of the
+   * OnOffDeviceRequest). Also, set the power/intensity control for laser
+   * excitation (based on the intensity field of the OnOffDeviceRequest). This
+   * service returns an OnOffDeviceResponse which is the received message
+   * (OnOffDeviceRequest) updated.*/
+  rpc setLaserState(OnOffDeviceRequest) returns(OnOffDeviceResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setLaserState made previously. */
+  rpc responseLaserState(OnOffDeviceResponse) returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SetDensityFilterRequest message to set the type
+   * of density filter of the Laser. When the density filter type is set to
+   * zero, the shutter is activated. When setting the density filter to a value
+   * of X, the hardware should never pass by a value greater than the requested.
+   * This service returns a SetDensityFilterResponse which is the received
+   * message (SetDensityFilterRequest) updated.
+   */
+  rpc setLaserDensityFilter(SetDensityFilterRequest)
+      returns(SetDensityFilterResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setLaserDensityFilter made previously. */
+  rpc responseLaserDensityFilter(SetDensityFilterResponse)
+      returns(google.protobuf.Empty) {}
+}

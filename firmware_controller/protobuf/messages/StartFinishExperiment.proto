@@ -1,0 +1,29 @@
+/** Definition of the StartFinishExperimentRequest and
+ * StartFinishExperimentResponse messages. */
+
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+import "Device.proto";
+
+/*This StartFinishExperimentRequest message is used by software to change state
+ * of experiment. The state parameter represents the operate state (e.g., start,
+ * pause, and resume) and the scanAgent parameter represents the device that has
+ * to be used during the experiment. The last argument defines which devices
+ * will be used during an experiment*/
+
+message StartFinishExperimentRequest {
+  namoenums.OperationState state = 1;
+  namoenums.IdOfDevice scanAgent = 2;
+  repeated Device devices = 3;
+}
+
+/*The StartFinishExperimentResponse message contains status of request and the
+ * current values of controller for each StartFinishExperimentRequest
+ * parameters.*/
+
+message StartFinishExperimentResponse {
+  namoenums.ProtocolStatus status = 1;
+  StartFinishExperimentRequest request = 2;
+}

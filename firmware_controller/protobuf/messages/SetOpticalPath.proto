@@ -1,0 +1,23 @@
+/** Definition of the SetOpticalPathRequest and SetOpticalPathResponse
+ * messages.*/
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The SetOpticalPathRequest message is used select the optical path for the
+ * microscope (the input and output optical path). It contains the fields
+ * inputPath and outputPath. These fields are enumerations types that indicates
+ * if the input or output path is the main path or an auxiliary path. */
+message SetOpticalPathRequest {
+  namoenums.IdOfOpticalPath inputPath = 1;
+  namoenums.IdOfOpticalPath outputPath = 2;
+}
+
+/* The SetOpticalPathResponse messages contains the status of the request
+ * (status field) and the current field values of the SetOpticalPathRequest
+ * message. */
+message SetOpticalPathResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetOpticalPathRequest setOpticalPathRequest = 2;
+}

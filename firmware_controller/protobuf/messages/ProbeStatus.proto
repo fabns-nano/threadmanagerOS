@@ -1,0 +1,14 @@
+/** Definition of the ProbeStatus message. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The ProbeStatus is a response message which indicates the current probe
+ * status. The probeStatus field indicates the current probe state that can be:
+ * centering the tip (kCenter), frozen at position despite feedback (kFreeze),
+ * operating under PI control (kEngage), retracting the tip (kRetract), opposite
+ * of retract (kExtend).*/
+message ProbeStatus {
+  namoenums.TipControlType probeStatus = 1;
+}

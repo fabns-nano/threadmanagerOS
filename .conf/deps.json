@@ -1,0 +1,23 @@
+{
+    "packages": [
+        "openssh-client",
+        "sshpass",
+        "build-essential",
+        "cmake",
+        "gdb",
+        "g++",
+        "libspdlog-dev",
+        "libboost-all-dev",
+        "libprotobuf-dev",
+        "protobuf-compiler",
+        "libgrpc++-dev",
+        "protobuf-compiler-grpc",
+        "libconfig++-dev",
+        "libc-ares-dev",
+        "libspdlog-dev",
+        "gpiod",
+        "libgpiod-dev",
+        "libsystemd-dev",
+        "clang-format"
+    ]
+}

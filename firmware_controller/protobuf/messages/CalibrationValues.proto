@@ -1,0 +1,57 @@
+/** Definition of the CalibrationValuesRequest and CalibrationValuesResponse
+ * messages and services regarding calibration parameters. */
+syntax = "proto3";
+package NamoComm;
+
+import "Device.proto";
+import "namoenumerations.proto";
+// import "CalibrationValue.proto";
+
+/* This message deals with the calibration parameters of the devices. The
+ * "device" and "parameter_id" fields specify the calibration parameter for the
+ * indicated device.
+ * The calibration value is set in one of the fields within "Values".
+ * The field "unit" indicates the unit of measurement for the selected
+ * parameter. The fields within "MaxValues" indicates the maximum acceptable
+ * value for a given calibration. Likewise, the fields within "MinValues"
+ * specifies the minimum acceptable value. The field "calibration_status"
+ * denotes the possible return status of the calibration attempt.
+ */
+message CalibrationValue {
+  Device device = 1;
+  namoenums.CalibrationParameter parameter_id = 2;
+  oneof Values {
+    double value = 3;
+    string value_str = 4;
+    int32 value_int = 5;
+  };
+  oneof MaxValues {
+    double max_value = 6;
+    string max_value_str = 7;
+    int32 max_value_int = 8;
+  };
+  oneof MinValues {
+    double min_value = 9;
+    string min_value_str = 10;
+    int32 min_value_int = 11;
+  };
+  namoenums.IdOfUnit unit = 12;
+  namoenums.CalibrationStatus calibration_status = 13;
+}
+
+
+/* The CalibrationValuesRequest message contains data to make a request to the
+ * controller to calibrate any parameter of a particular device. The field
+ * parameters contains a description of the parameters want to calibrate
+ * with their values and device. The field persistent specifies whether the
+ * value is to be saved to on non-volatile memory. */
+message CalibrationValuesRequest {
+  repeated CalibrationValue parameters = 1;
+  bool persistent = 2;
+}
+/* The CalibrationValuesResponse message contains status of request and the
+ * current calibration value. */
+message CalibrationValuesResponse {
+  namoenums.ProtocolStatus status = 1;
+  CalibrationValuesRequest request = 2;
+}

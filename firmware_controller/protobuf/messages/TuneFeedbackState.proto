@@ -1,0 +1,22 @@
+/** Definition of the TuneFeedbackStateRequest and TuneFeedbackStateResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The TunePLLFeedbackRequest message is used to enable or disable
+ * the application of a step at the entrance of the pll system to observe the
+ * dynamic response of that system. The first parameter represents the action to
+ * be performed (turning on or off) and the second the control loop used. */
+message TuneFeedbackStateRequest {
+  namoenums.ModeTypesOnOff mode = 1;
+  namoenums.IdOfPLLLoop controlLoop = 2;
+}
+
+/* The TuneFeedbackStateResponse message contains status of request and the
+ * current values of controller for each TuneFeedbackStateRequest parameters. */
+message TuneFeedbackStateResponse {
+  namoenums.ProtocolStatus status = 1;
+  TuneFeedbackStateRequest request = 2;
+}

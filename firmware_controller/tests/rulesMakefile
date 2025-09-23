@@ -1,0 +1,22 @@
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++17 -I../include
+
+SRC = src/rules.cpp
+OBJ = $(SRC:.cpp=.o)
+TARGET = program
+
+LDFLAGS = -lyaml-cpp
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+run: $(TARGET)
+	./$(TARGET) ../config/rules.yaml
+
+clean:
+	rm -f $(OBJ) $(TARGET)

@@ -1,0 +1,22 @@
+/** Definition of the SystemNotification message. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/timestamp.proto";
+import "namoenumerations.proto";
+import "Device.proto";
+
+/* Whenever a hardware error occurs, the controller must send a
+ * SystemNotification to the software and store a log of these errors in
+ * its nonvolatile memory so that in the future the software may request this
+ * error log. */
+/* The SystemNotification message contains the timestamp of when the hardware
+ * error occurred, the device that is in error, an description of error, and
+ * error code and the severity of the error. */
+message SystemNotification {
+  google.protobuf.Timestamp timeStamp = 1;
+  namoenums.LevelOfLog level = 2;
+  Device device = 3;
+  string description = 4;
+  int32 code = 5;
+}

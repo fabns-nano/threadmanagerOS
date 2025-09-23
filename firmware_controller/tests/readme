@@ -1,0 +1,16 @@
+### running test files
+Makefile: non grpc programs
+CMakefiles: else
+
+validations/grpc_move_client:
+g++ -std=c++17   -Igenerated   grpc_move_client.cpp   ../../protobuf/tests/all_protos.pb.cc ../../protobuf/tests/all_protos.grpc.pb.cc   -o grpc_move_client.elf   -pthread -ldl   `pkg-config --cflags --libs protobuf grpc++`
+./grpc_move_client.elf 127.0.0.1:50051 3 200
+
+
+Protos: 
+~/thread_manager/protobuf/tests$
+# generate protobuf C++ sources
+protoc --cpp_out=. all_protos.proto
+# generate gRPC C++ sources (requires grpc_cpp_plugin)
+protoc -I=. --grpc_out=. --plugin=protoc-gen-grpc=$(which grpc_cpp_plugin) all_protos.proto
+

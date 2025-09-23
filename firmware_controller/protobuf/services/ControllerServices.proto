@@ -1,0 +1,111 @@
+/** Definition of a set of services to enable general interactions with the
+ * controller and communication. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "InitController.proto";
+import "SetOperationMode.proto";
+import "SetOperationTechnique.proto";
+import "Version.proto";
+import "DeviceReport.proto";
+import "ControllerGeneralInformation.proto";
+import "SystemNotification.proto";
+import "StreamMonitorData.proto";
+import "SystemLog.proto";
+import "OnOffDevice.proto";
+import "SetSystemDateTime.proto";
+
+service ControllerService {
+  /* One empty request, ZERO processing, followed by one empty response (minimum
+   * effort to do message serialization).*/
+  rpc NoOp(google.protobuf.Empty) returns(google.protobuf.Empty);
+
+  /*  This service processes an InitControllerRequest message to start the
+   * controller. This is the first message that software should send to the
+   * controller. This service returns a InitControllerResponse which is the
+   * received message (InitControllerRequest) updated.*/
+  rpc initController(InitControllerRequest) returns(InitControllerResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * initController made previously. */
+  rpc responseInitController(InitControllerResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SetOperationModeRequest to select the operation
+   * mode of the controller. This determines the operation mode that the system
+   * will perform. This service returns a SetOperationModeResponse which is the
+   * received message (SetOperationModeRequest) updated.*/
+  rpc setOperationMode(SetOperationModeRequest)
+      returns(SetOperationModeResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setOperationMode made previously. */
+  rpc responseOperationMode(SetOperationModeResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SetOperationTechniqueRequest to select the
+   * operation technique of the controller. This determines the technique that
+   * the system will perform. This service returns a
+   * SetOperationTechniqueResponse which is the received message
+   * (SetOperationTechniqueRequest) updated.*/
+  rpc setOperationTechnique(SetOperationTechniqueRequest)
+      returns(SetOperationTechniqueResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setOperationTechnique made previously. */
+  rpc responseOperationTechnique(SetOperationTechniqueResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a sendProtocolVersion message to send the protocol
+   * version supported by the controller. Major: if changes are not supported by
+   * the API. Minor: if changes are supported by the API adding new
+   * funcionalities. Patch: if changes are supported by the API fixing errors.
+   * The software responds with its protocol version.*/
+  rpc sendProtocolVersion(Version) returns(Version) {}
+
+  /*  This service processes a DeviceReport message to indicate the status of
+   * all devices. The message is periodic.*/
+  rpc sendDeviceReport(DeviceReport) returns(google.protobuf.Empty) {}
+  /*  This services processes a StreamMonitorData message that contains a stream
+   * with the flux of data related to the values to be monitored.*/
+  rpc sendStreamMonitorData(StreamMonitorData) returns(google.protobuf.Empty) {}
+  /*  This service processes a ControllerGeneralInformation message to send the
+   * information about the controller, such as description, manufacturing date,
+   * etc.*/
+  rpc sendControllerGeneralInformation(ControllerGeneralInformation)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SystemNotification message to send the error
+   * informations if an error occurs with the hardware.*/
+  rpc sendSystemNotification(SystemNotification)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SetSystemDateTimeRequest to set the controller's
+   * date and time . */
+  rpc setSystemDateTime(SetSystemDateTimeRequest)
+      returns(SetSystemDateTimeResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setHighVoltagePowerSupply made previously. */
+  rpc responseSystemDateTime(SetSystemDateTimeResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes an OnOffDeviceRequest message to to turn
+   * on or turn off the high voltage source(based on the IdOfDevice field of the
+   * OnOffDeviceRequest). Also, set the power/intensity control for laser
+   * excitation (based on the intensity field of the OnOffDeviceRequest). This
+   * service returns an OnOffDeviceResponse which is the received message
+   * (OnOffDeviceRequest) updated.*/
+  rpc setHighVoltagePowerSupply(OnOffDeviceRequest)
+      returns(OnOffDeviceResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setHighVoltagePowerSupply made previously. */
+  rpc responseHighVoltagePowerSupply(OnOffDeviceResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a SytemLogRequest to request the controller log
+   * from a certain date. This service returns SystemLogResponse with the
+   * controller log.*/
+  rpc getControllerSystemLog(SystemLogRequest) returns(SystemLogResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * getControllerSystemLog made previously. */
+  rpc responseControllerSystemLog(SystemLogResponse)
+      returns(google.protobuf.Empty) {}
+}

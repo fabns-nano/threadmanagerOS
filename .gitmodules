@@ -1,0 +1,3 @@
+[submodule "firmware_controller"]
+	path = firmware_controller
+	url = https://github.com/fabns-nano/firmware_controller

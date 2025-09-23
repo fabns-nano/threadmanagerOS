@@ -1,0 +1,20 @@
+/** Definition of the IlluminationService to handle ON/OFF state
+ * intensity of multiple illumination components. */
+
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "OnOffDevice.proto";
+
+service IlluminationService {
+  /*  This service process an OnOffDeviceRequest to turn on or turn off the
+   * component based on the IdOfDevice. This service returns an
+   * OnOffDeviceResponse which is the received message (OnOffDeviceRequest)
+   * updated. */
+  rpc setIlluminationState(OnOffDeviceRequest) returns(OnOffDeviceResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setIlluminationState made previously. */
+  rpc responseIlluminationState(OnOffDeviceResponse)
+      returns(google.protobuf.Empty) {}
+}

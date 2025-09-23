@@ -1,0 +1,19 @@
+/** Definition of the ControllerGeneralInformation message. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/timestamp.proto";
+import "FirmwareProfile.proto";
+
+/* This message contains information about the controller such as its model, a
+ * brief description of its functionality, its serial number, manufacturer's
+ * name, date of manufacture [in Timestamp] and firmware profile of all
+ * microprocessed boards.*/
+message ControllerGeneralInformation {
+  string controllerModel = 1;
+  string description = 2;
+  int32 serialNumber = 3;
+  string manufacturer = 4;
+  google.protobuf.Timestamp dateManufacture = 5;
+  repeated FirmwareProfile firmwareProfile = 6;
+}

@@ -1,0 +1,10 @@
+/** Definition of the Point2D message.*/
+syntax = "proto3";
+package NamoComm;
+
+/* This message defines a type of 2d point that has x and y coordinates. The
+ * fields x and y represent the x and y coordinates values.*/
+message Point2D {
+  double x = 1;
+  double y = 2;
+}

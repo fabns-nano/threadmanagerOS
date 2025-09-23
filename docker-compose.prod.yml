@@ -1,0 +1,27 @@
+services:
+  torizon_os_firm:
+    restart: unless-stopped
+    cap_add:
+    - SYS_ADMIN
+    - SYS_TIME
+    devices:
+    - /dev
+    group_add:
+    - gpio
+    - dialout
+    - input
+    - spidev
+    - i2cdev
+    - pwm
+    image: logins01/torizon_os_firm:v0.0.0
+    ports:
+    - 2230:2230
+    - 43434:43434
+    - 50000:50000
+    stdin_open: true
+    tty: true
+    volumes:
+    - /sys:/sys
+    - /dev:/dev
+    - /run/systemd/journal:/run/systemd/journal
+    - /run/log/journal:/run/log/journal

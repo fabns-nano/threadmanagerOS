@@ -1,0 +1,32 @@
+/** Definition of the FrequencySweepRequest, FrequencySweepResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The FrequencySweepRequest message is used to request frequency sweep, it's
+ * contains the operation state of frequency sweep, start frequency[mHz], stop
+ * frequency[mHz], step of frequency[mHz], time remaining at each point[ms] and
+ * amplitude of drive signal[mV]. All of these described parameters are used to
+ * perform a sweep.
+ */
+message FrequencySweepRequest {
+  namoenums.OperationState stateFrequencySweep = 1;
+  double startFrequency = 2;
+  double stopFrequency = 3;
+  double stepFrequency = 4;
+  double stepTime = 5;
+  double driveAmplitude = 6;
+}
+
+/* The FrequencySweepResponse message contains status of request and contains
+ * the sweep results used to perform pll tuning. These results are values of
+ * frequency[mHz], amplitude[mV] and phase[degree].*/
+message FrequencySweepResponse {
+  namoenums.ProtocolStatus status = 1;
+  FrequencySweepRequest request = 2;
+  repeated float frequencyData = 3;
+  repeated float amplitudeData = 4;
+  repeated float phaseData = 5;
+}

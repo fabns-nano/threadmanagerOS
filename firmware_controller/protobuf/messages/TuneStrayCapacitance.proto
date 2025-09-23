@@ -1,0 +1,20 @@
+/** Definition of the TuneStrayCapacitanceRequest and
+ * TuneStrayCapacitanceResponse messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The TuneStrayCapacitanceRequest message is used to make adjustments to
+ * compensate for the effect of stray capacitance [0-100% with 0.1% step]*/
+message TuneStrayCapacitanceRequest {
+  double value = 1;
+}
+
+/* The TuneStrayCapacitanceResponse message contains status of request and the
+ * current values of controller for each TuneStrayCapacitanceRequest parameters.
+ */
+message TuneStrayCapacitanceResponse {
+  namoenums.ProtocolStatus status = 1;
+  TuneStrayCapacitanceRequest request = 2;
+}

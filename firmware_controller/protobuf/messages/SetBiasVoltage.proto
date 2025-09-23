@@ -1,0 +1,26 @@
+/** Definition of the SetBiasVoltageRequest and SetBiasVoltageResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The SetBiasVoltageRequest message is used by software to set bias voltage
+ * used in stm mode. The first argument is used to turn on or turn off bias
+ * voltage. Its boolean field isNegative is true if the bias sign is negative.
+ * The absolute amplitude of the bias voltage is given by biasVoltage and is set
+ * in [mV].*/
+message SetBiasVoltageRequest {
+  namoenums.ModeTypesOnOff mode = 1;
+  bool isNegative = 2;
+  double biasValue = 3;
+  double biasSlewRate = 4;
+  double biasMinVal = 5;
+}
+
+/* The SetBiasVoltageResponse message contains status of request and the current
+ * values of controller for each SetBiasVoltageRequest parameters.*/
+message SetBiasVoltageResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetBiasVoltageRequest request = 2;
+}

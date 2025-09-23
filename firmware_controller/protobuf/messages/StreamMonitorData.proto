@@ -1,0 +1,16 @@
+/** Definition of the StreamMonitorData message. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+import "Measurement.proto";
+
+/* The StreamMonitorData message is send by the controller periodically as soon
+ * as the software initializes the controller. The rate at which this message is
+ * sent is set by the software through the InitControllerRequest message. The
+ * types of measurements and the form of reduction applied to each measurement
+ * are defined by the controller. */
+message StreamMonitorData {
+  repeated Measurement measurements = 1;
+  repeated namoenums.IdOfReductionType reductionType = 2;
+}

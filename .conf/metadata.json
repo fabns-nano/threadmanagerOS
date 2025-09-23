@@ -1,0 +1,8 @@
+{
+    "projectName": "torizonOS",
+    "templateName": "cmakeConsole",
+    "containerName": "torizon_os_firm",
+    "torizonOSMajor": "7",
+    "hasCustomFields": false,
+    "customFields": []
+}

@@ -1,0 +1,531 @@
+/** Definition of the common enumeration types used on messages.
+ * This is the equivalent protobuff implementation of the file define_enums.h
+ * in namo_protocol project. */
+syntax = "proto3";
+package namoenums;
+
+// enum ResponseStatus {
+//   kNoneResponseStatus = 0; kProtoOk = 1; kProtoError = 2; kProtoBusy = 3;
+//   kProtoInvalid = 4; kProtoTimeout = 5; kProtoFailed = 6; kProtoOthers = 255;
+// }
+
+/** Indicates the severity of an error */
+enum LevelOfLog {
+  kNoneLevelOfLog = 0; kDebug = 1; /**Debug log message */
+  kInfo = 2;                       /**Info log message */
+  kWarning = 3;  /**< Simple warning, not action must be taken. */
+  kCritical = 4; /**< A task was not completed as expected and some action must
+                   be taken. */
+  kFatal = 5;    /** This type of error prevents the system from functioning*/
+}
+
+/** Indicates the calibration parameters for all devices */
+enum CalibrationParameter {
+  kNoneCalibrationParameter = 0;
+
+  /** Objective parameters */
+  kObjectiveSingleStep = 1;
+  kObjectiveUpperLim = 2;
+  kObjectiveLowerLim = 3;
+  kObjectiveZero = 4;
+  kObjectiveVZP = 5;
+  kObjectiveVZN = 6;
+  kObjectiveFZP = 7;
+  kObjectiveFZN = 8;
+
+  /** Probe and PLL PI parameters */
+  kZPGainLower =
+      20; /**< Lower limit of the proportional gain of the pi controller of z */
+  kZPGainUpper =
+      21; /**< Upper limit of the proportional gain of the pi controller of z */
+  kZIGainLower =
+      22; /**< Lower limit of the integral gain of the pi controller of z */
+  kZIGainUpper =
+      23; /**< Upper limit of the integral gain of the pi controller of z */
+
+  /** PLL parameters */
+  kTauAmpLoop = 24;  /**< This tau is used in the calculation of the amplitude
+                        control loop according to the following formula : C = PI
+                        (1+tau*s)/tau*s*/
+  kTauFreqLoop = 25; /**< This tau is used in the calculation of the frequency
+                        control loop according to the following formula : C =
+                        PI(1+tau*s)/tau**/
+
+  /** Sample XY fine parameters */
+  // 40
+
+  /** Sample XY coarse parameters */
+  kSampleCoarseVXP = 60;
+  kSampleCoarseVXN = 61;
+  kSampleCoarseVYP = 62;
+  kSampleCoarseVYN = 63;
+  kSampleCoarseFXP = 64;
+  kSampleCoarseFXN = 65;
+  kSampleCoarseFYP = 66;
+  kSampleCoarseFYN = 67;
+  kSampleCoarseDStXP = 68;
+  kSampleCoarseDStXM = 69;
+  kSampleCoarseDStYP = 70;  // kSampleCoarseDisengageStepsYPlus
+  kSampleCoarseDStYM = 71;
+
+  /** ScanHead parameters XY */
+  kScanHeadUpperLim = 80;
+  kScanHeadLowerLim = 81;
+  kScanHeadRightLim = 82;
+  kScanHeadLeftLim = 83;
+  kScanHeadZero = 84;
+  kScanHeadVXP = 85;
+  kScanHeadVXN = 86;
+  kScanHeadVYP = 87;
+  kScanHeadVYN = 88;
+  kScanHeadFXP = 89;
+  kScanHeadFXN = 90;
+  kScanHeadFYP = 91;
+  kScanHeadFYN = 92;
+
+  /** ScanHead parameters Z */
+  // 100
+
+  /** Probe parameters XY */
+  kProbeVToPosX = 120;
+  kProbeVToPosY = 121;
+  kProbeMaxVXY = 122;
+
+  /** Probe parameters Z */
+  kProbeVPosZ = 140;
+  kProbeMaxVZ = 141;
+
+  /** STM parameters */
+  kSTMPreAmpGain =
+      200; /**< This device is responsible for performing the
+              amplification and conversion of the tunneling current
+              into voltage to be read by an analog-to-digital
+              converter. As the unit of magnitude read is voltage, it is
+              necessary to provide the conversion factor of this measure for
+              tunneling current which is given in [V/nA]. */
+  kSTMSecondStageAmpGain = 201; /**< The 2nd amplification stage elevates
+                                    the voltage coming from the Pre-Amplifier
+                                    (1st stage) to working values */
+}
+
+/* This enum represents the possible return status from the calibration attempt.
+ */
+enum CalibrationStatus {
+  kNoneCalibrationStatus = 0;
+  kSuccess = 1; /**< kSuccess when the attempt as successful */
+  kInvalid = 2; /**< kInvalid when the value is rejected */
+  kLimited =
+      3; /**< kLimited when the value as limited by maximum or minimum values */
+}
+
+/* Id of all devices */
+enum IdOfDevice {
+  kNoneDevice = 0; kApd = 1; kCcd = 2; kSpectrometer = 3; kLaser = 4;
+  kDensityFilter = 5; /**< the density filter. */
+  kGeneralLighting = 6;
+  kSampleLighting = 7;
+  kSideLighting = 8;
+  kLaserShutter = 9;
+  kFlipper = 10;
+  kSampleCamera = 11;
+  kSideCamera = 12;
+
+  kObjective = 100; /**< The objective (move in z). */
+  kScanHeadCoarseDriveXY =
+      101; /**< The scan head coarse drive (move in x and y). */
+  kScanHeadCoarseDriveZ = 102; /**< The scan head coarse drive (move in z). */
+  kSampleCoarseDriveXY = 103; /**< The sample coarse drive (move in x and y). */
+  kSampleFineDriveXY = 104;   /**< The sample fine drive (move in x and y). */
+  kTipFineDriveXY = 105;      /**< The tip fine drive (move in x and y). */
+  kTipFineDriveZ = 106;       /**< The tip fine drive (move in z). */
+
+  kP5VAnalogSource = 200;   /**< + 5V analog source . */
+  kN5VAnalogSource = 201;   /**< - 5V analog source . */
+  k5VDigitalSource = 202;   /**< 5V digital source . */
+  kP15VAnalogSource = 203;  /**< +15V analog source . */
+  kN15VAnalogSource = 204;  /**< -15V analog source . */
+  k3V3Source = 205;         /**< +3.3V source . */
+  k1V8Source = 206;         /**< +1.8V source . */
+  kHighVoltageSource = 207; /**< High voltage source . */
+  kMainSource = 208;        /**< 12V main source */
+
+  kEnvSensors = 299;        /**< Proxy device to reference all env sensors.*/
+  kTemperatureSensor = 300; /**< Temperature sensor. */
+  kHumiditySensor = 301;    /**< Humidity sensor. */
+  kVibrationSensor = 302;   /**< Vibration sensor. */
+  kGiroscope = 303;         /**< Giroscope sensor */
+
+  kPLL = 400;  /**< PLL */
+  kBias = 401; /**< Bias voltage */
+  kSPM = 402; /**< Proxy device to reference all spm data (pll, phase, amplitude
+                 and topography for afm and ters-afm or tunneling current, bias
+                 voltage and topography for stm and ters-stm)*/
+
+  kSTMAmplifier = 500; /**< STM Amplifier */
+  
+  kCPUTemperature = 600; /**< Toradex CPU-therm temperature */
+  kGPUTemperature = 601; /**< Toradex GPU-therm temperature */
+  kMEMTemperature = 602; /**< Toradex MEM-therm temperature */
+  kPLLTemperature = 603; /**< Toradex PLL-therm temperature */
+  kTboardTemperature = 604; /**< Toradex Tboard-tegra temperature */
+  kTdiodeTemperature = 605; /**< Toradex Tdiode-tegra temperature */
+  kFPGATemperature = 606; /**< FPGA temperature */
+  kPLLPIFlags = 607; /**< PI Controller Flags for PLL */
+  kAmpPIFlags = 608; /**< PI Controller Flags for constant amplitude */
+  kProbePIFlags = 609; /**< PI Controller Flags for Probe controller (z) */
+  kSTMPIFlags = 610; /**< PI Controller Flags for stm */
+}
+
+/** Type for a given measurement performed by the hardware */
+enum IdOfMeasure {
+  kNoneMeasure = 0; kDf = 1; /**< tunning fork frequency shift from ressonance*/
+  kAmplitude = 2;            /**< tunning fork oscillation amp (Vp)*/
+  kPulsesApd = 3;            /**< pulse counts for APD*/
+  kPhase = 4;                /**< tunning fork phase between drive and signal*/
+  kTopography = 5;           /**< Probe Z position in distance units*/
+  kTunnelingCurrent = 6;     /**< STM tunneling current*/
+  kBiasVoltage = 7;          /**< STM bias voltage*/
+  kTemperature = 8;          /**< ambient temperature*/
+  kHumidity = 9;             /**< ambient humidity*/
+  kVibration = 10; /**< measure of vibration (euclidian sum of information on
+                   all axes of the acceleration sensor)*/
+  kCCD = 11;       /**< result derived from the CCD*/
+  kVSpectroscopy = 12;         /**< STM V-Spectroscopy*/
+  kSampleCoarsePositionX = 13; /**< sample coarse position x*/
+  kSampleCoarsePositionY = 14; /**< sample coarse position y */
+  kSampleFinePositionX = 15;   /**< sample fine position x */
+  kSampleFinePositionY = 16;   /**< sample fine position y */
+  kObjectivePositionZ = 17;    /**< objective fine position z */
+  kProbePositionX = 18;        /**< Probe X position in distance units*/
+  kProbePositionY = 19;        /**< Probe Y position in distance units*/
+  kScanHeadPositionX = 20;     /**< ScanHead X position in distance units*/
+  kScanHeadPositionY = 21;     /**< ScanHead Y position in distance units*/
+  kScanHeadPositionZ = 22;     /**< ScanHead Z position in distance units*/
+}
+
+enum IdOfOpticalPath { kNoneOpticalPath = 0; kMainPath = 1; kAuxPath = 2; }
+
+enum IdOfUnit {
+  KNoneUnit = 0; kNanometerUnit = 1; /**< nm */
+  kMillisecondUnit = 10;             /**< ms */
+  kMillivoltUnit = 20;               /**< mV */
+  kMilliAmpereUnit = 30;             /**< mA */
+  kMilliHertzUnit = 40;              /**< mHz */
+  kCelsiusUnit = 50;                 /**< degree Celsius (symbol: °C) */
+  kNanometerPerMilliSecondUnit = 60; /**< mm/ms */
+  kPercentUnit = 70;                 /**< % */
+  kDegreeUnit = 80;                  /**< degree */
+  kUnixTimeStampUnit = 90;
+  kNamometerPerSquareMilliSecondUnit = 100; /**< nm/ms^2 */
+  kCounts = 110; /**Count of generic values to move */
+}
+
+enum IdOfReductionType {
+  kNoneReductionType = 0; kMax = 1; kMin = 2; kMean = 3; kRMS = 4;
+}
+
+enum OperationState {
+  kNoneOperationState = 0; kStart = 1; kFinish = 2; kPause = 3; kResume = 4;
+  kStarting = 5;
+  kFinishing = 6;
+  kPausing = 7;
+  kResuming = 8;
+  kRunning = 9;
+  kStopped = 10;
+  kPaused = 11;
+  kFinished = 12;
+  kAborted = 13;
+}
+
+enum ControllerState {
+  kNoneControllerState = 0; /**< Default */
+  kControllerOn = 1; /**< This state represents that the controller is powered
+                        on and connected to the software */
+  kControllerOff = 2;
+  kControllerTurningOn = 3;  /**< Transition state from off to on */
+  kControllerTurningOff = 4; /**< Transition state from on to off */
+  kControllerSuspend =
+      5; /**< State used to request that the controller go to standby mode */
+  kControllerSuspended = 6;   /**< Controller is in standby mode */
+  kControllerSuspending = 7;  /**< Transition state from on to standby */
+  kControllerResuming = 8;    /**< Transition state from standby to on */
+  kControllerUnavailable = 9; /**< This state represents that the controller is
+    not yet available to connect to the software */
+  kControllerIncompatible = 10; /**< This state represents that the controller
+                                   is incompatible with the current software */
+}
+
+enum OperationTechnique {
+  kNoneOperationTechnique = 0; /**< Controller in None mode*/
+  kRaman = 1;                  /**< Pure raman spectroscopy experiments*/
+  kAFM = 2;                    /**< Atomic force microscopy*/
+  kSTM = 3;                    /**< Scanning tunneling microscopy*/
+  kTERSAFM = 4;                /**< Tip enhanced Raman spectroscopy using AFM*/
+  kTERSSTM = 5;                /**< Tip enhanced Raman spectroscopy using STM*/
+  kMicroscopy = 6;             /**< Microscopy images*/
+  kExtras = 7;                 /**< Custom made experiments*/
+}
+
+enum IdOfPLLLoop {
+  kNoneIdOfPLLLoop = 0; kAmplitudeLoop = 1; kFrequencyLoop = 2;
+}
+
+enum ModeTypesOnOff {
+  kNoneModeTypeOnOff = 0; /**< Default value*/
+  kOff = 1;               /**< Turn off. */
+  kOn = 2;                /**< Turn on. */
+  kTurnningOff = 3;
+  kTurnningOn = 4;
+}
+
+enum MotionType {
+  kNoneMotionType = 0;
+  kRelative = 1; /**< The received parameters indicate the amount that the
+                    element will move according to the current coordinates*/
+  kAbsolute = 2; /**< The movement will be performed as a function of the
+                    absolute coordinates received as a parameter. */
+  kStop = 3;     /**<Stop the movement */
+  kHome = 4;     /**< Used to send the element to the home position */
+}
+
+enum DeviceStatus {
+  kNoneDeviceStatus = 0; kDeviceFail = 1; kDeviceBusy = 2; kDeviceOn = 3;
+  kDeviceOff = 4;
+}
+
+/** Indicates the control mode of AFM */
+enum PLLControlModeType {
+  kNonePLLControlModeType = 0;
+  kConstDrive = 1; /**<  In this mode the signal applied in tunning fork
+                      will be constant */
+  kConstSignal =
+      2; /**<  In this mode the system will keep the tunning fork output
+ signal constant, thus being able to vary the applied signal  */
+}
+
+enum ProtocolStatus {
+  kNoneProtocolStatus = 0; kDoing = 1; /**<
+               The request has been accepted and is being carried out */
+  kDone = 2;                           /**<
+                              The request was successfully completed*/
+  kBusyInExperiment = 3; /**< Request unsuccessful; because the controller is
+                            conducting an experiment*/
+  kInitializingController = 4; /**< Request unsuccessful; because the controller
+                                is being initialized*/
+  kBusy = 5;    /**< Request unsuccessful; because the controller is busy*/
+  kTimeout = 6; /**< Request unsuccessful; timeout is system*/
+  kInvalidCommand =
+      7; /**< Request unsuccessful; because the received command is invalid*/
+  kFailed =
+      8;         /**<
+      The request was accepted but when attempting to execute there was a failure*/
+  kOthers = 255; /**< Request unsuccessful for some reason*/
+}
+
+/** Indicates the types of scan mode */
+enum ScanModeType {
+  kNoneScanModeType = 0;
+  kArea = 1; /**< 2D spatial scan with the sample moving in x and y*/
+  kLine = 2; /**< 1D spatial scan with the sample moving in x*/
+  kTimeSeries =
+      3;       /**< 1D temporal scan, wth static sample. Similar to line scan*/
+  kProbe = 4;  /**< 2D spatial scan with the probe moving in x and y*/
+  kProbeZ = 5; /**< 1D spatial scan with the probe moving in z, starting from
+                  the interaction position*/
+}
+
+/** Indicates the control mode of the STM. */
+enum STMControlMode {
+  kNoneSTMControlMode = 0;
+  kConstantCurrent = 1; /**< in this mode the reference value is a tunnig
+                           current value in[nA]*/
+  kConstantHeight =
+      2; /**< in this mode the reference value is a position in[nm] */
+}
+
+/** Indicates the tip control types */
+enum TipControlType {
+  kNoneTipControlType = 0; /**< Invalid */
+  kCenter = 1;             /**< Center the tip */
+  kFreeze = 2;             /**< Frozen at position despite feedback */
+  kEngage = 3;             /**< Operating under PI control */
+  kRetract = 4;            /**< Retract the tip */
+  kExtend = 5;             /**< Opposite of retract*/
+  kUnlimit = 6;            /**< Release tip */
+}
+
+/** Indicates the types of tunefeedback */
+enum TuneFeedbackType {
+  kNoneTuneFeedbackType = 0;
+  kTuneFrequency =
+      1; /**<  The probe feedback system will be tuned by the frequency */
+  kTuneAmplitude =
+      2; /**<  The probe feedback system will be tuned by the amplitude */
+}
+
+/** Indicates the Operation Mode */
+enum OperationMode {
+  kNoneOperationMode = 0; /**< Invalid */
+  kDefaultMode =
+      1; /**< The controller is initialized in normal system operation mode */
+  kTestMode = 2; /**< The controller is initialized only for debugging */
+  kSafeMode = 3; /**< The controller is initialized with all sources turned off.
+                    In this mode it is not allowed to perform an experiment  */
+  kAdvancedMode = 4; /**< The controller is initialized without any security
+      protection. The integrality of the equipment is guaranteed by user.
+      Additional functionality may also be exposed to the user. */
+}
+
+/** Indicates scan direction */
+enum ScanDirection {
+  kNoneScanDirection = 0; kScanForward = 1; kScanBackward = 2;
+}
+
+enum Services {
+  AFMService = 0;
+  APDService = 1;
+  ControllerService = 2;
+  FFTAnalysisService = 3;
+  IlluminationService = 4;
+  LaserService = 5;
+  MicroscopeService = 6;
+  OsciloscopeService = 7;
+  ProbeService = 8;
+  ScanheadService = 9;
+  ScanService = 10;
+  STMService = 11;
+}
+
+// Enumerates all rpc methods names
+enum Methods {
+  setPLLState = 0;
+  responseSetPLLState = 2;
+  setTuneStrayCapacitance = 3;
+  responseSetTuneStrayCapacitance = 4;
+  setTuneFeedbackState = 5;
+  responseSetTuneFeedbackState = 6;
+  setTuneFeedback = 7;
+  responseSetTuneFeedback = 8;
+  setFrequencySweepParameters = 9;
+  responseSetFrequencySweepParameters = 10;
+  startFinishFrequencySweep = 11;
+  responseStartFinishFrequencySweep = 12;
+  setPLLPIController = 13;
+  responsePLLPIController = 14;
+  setPLLControlMode = 15;
+  responsePLLControlMode = 16;
+  startFinishStream = 17;
+  responseStartFinishStream = 18;
+  sendStreamRawData = 19;
+  setAPDState = 20;
+  responseAPDState = 21;
+  initController = 22;
+  responseInitController = 23;
+  setOperationMode = 24;
+  responseOperationMode = 25;
+  setOperationTechnique = 26;
+  responseOperationTechnique = 27;
+  sendProtocolVersion = 28;
+  sendDeviceReport = 29;
+  sendStreamMonitorData = 30;
+  sendControllerGeneralInformation = 31;
+  sendSystemNotification = 32;
+  setSystemDateTime = 33;
+  responseSystemDateTime = 34;
+  setHighVoltagePowerSupply = 35;
+  responseHighVoltagePowerSupply = 36;
+  getControllerSystemLog = 37;
+  responseControllerSystemLog = 38;
+  getStreamRawDataType = 39;
+  responseStreamRawDataType = 40;
+  setIlluminationState = 41;
+  responseIlluminationState = 42;
+  setLaserState = 43;
+  responseLaserState = 44;
+  setLaserDensityFilter = 45;
+  responseLaserDensityFilter = 46;
+  setCalibrationValues = 47;
+  getCalibrationValues = 48;
+  responseCalibrationValues = 49;
+  setOpticalPath = 50;
+  responseOpticalPath = 51;
+  setZPIController = 52;
+  responseZPIController = 53;
+  moveElement = 54;
+  responseMoveElement = 55;
+  setSlope = 56;
+  responseSetSlope = 57;
+  setTipApproach = 58;
+  responseTipApproach = 59;
+  sendProbeStatus = 60;
+  startFinishExperiment = 61;
+  responseStartFinishExperiment = 62;
+  setScan = 63;
+  responseScan = 64;
+  sendStreamExperimentData = 65;
+  setBiasVoltage = 66;
+  responseBiasVoltage = 67;
+  setTuneSTMSecondStageGain = 68;
+  responseTuneSTMSecondStageGain = 69;
+}
+
+// Enumerates all messages
+enum Messages {
+  OnOffDeviceRequest = 0;
+  OnOffDeviceResponse = 2;
+  TuneStrayCapacitanceRequest = 3;
+  TuneStrayCapacitanceResponse = 4;
+  TuneFeedbackStateRequest = 5;
+  TuneFeedbackStateResponse = 6;
+  TunePLLFeedbackRequest = 7;
+  TunePLLFeedbackResponse = 8;
+  FrequencySweepRequest = 9;
+  FrequencySweepResponse = 10;
+  SetPLLPIControllerRequest = 11;
+  SetPLLPIControllerResponse = 12;
+  SetPLLControlModeRequest = 13;
+  SetPLLControlModeResponse = 14;
+  StartFinishStreamRequest = 15;
+  StartFinishStreamResponse = 16;
+  StreamRawData = 17;
+  InitControllerRequest = 18;
+  InitControllerResponse = 19;
+  SetOperationModeRequest = 20;
+  SetOperationModeResponse = 21;
+  SetOperationTechniqueRequest = 22;
+  SetOperationTechniqueResponse = 23;
+  Version = 24;
+  DeviceReport = 25;
+  StreamMonitorData = 26;
+  ControllerGeneralInformation = 27;
+  SystemNotification = 28;
+  SetSystemDateTimeRequest = 29;
+  SetSystemDateTimeResponse = 30;
+  SystemLogRequest = 31;
+  SystemLogResponse = 32;
+  StreamRawDataType = 33;
+  SetDensityFilterRequest = 34;
+  SetDensityFilterResponse = 35;
+  CalibrationValuesRequest = 36;
+  CalibrationValuesResponse = 37;
+  SetOpticalPathRequest = 38;
+  SetOpticalPathResponse = 39;
+  SetZPIControllerRequest = 40;
+  SetZPIControllerResponse = 41;
+  MoveElementRequest = 42;
+  MoveElementResponse = 43;
+  SetSlopeRequest = 44;
+  SetSlopeResponse = 45;
+  TipApproachRequest = 46;
+  TipApproachResponse = 47;
+  ProbeStatus = 48;
+  StartFinishExperimentRequest = 49;
+  StartFinishExperimentResponse = 50;
+  SetScanRequest = 51;
+  SetScanResponse = 52;
+  StreamExperimentData = 53;
+  SetBiasVoltageRequest = 54;
+  SetBiasVoltageResponse = 55;
+  TuneSTMSecondStageGainRequest = 56;
+  TuneSTMSecondStageGainResponse = 57;
+  }

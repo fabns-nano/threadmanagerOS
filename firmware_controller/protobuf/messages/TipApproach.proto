@@ -1,0 +1,28 @@
+/** Definition of the TipApproachRequest and TipApproachResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+import "SetBiasVoltage.proto";
+import "SetZPIController.proto";
+
+/* The TipApproachRequest message is used by software to change the state of tip
+ * approach. This message also contains pi do z controller parameters used only
+ * during approach. The biasVoltage field is used to set the bias voltage[mV]
+ * (used only in STM or STM_TERS during approach). And the useStepper field
+ * tells whether to use the stepper motor during tip engagement. If the
+ * stepper motor is not used, the piezo tube should try to expand fully.*/
+message TipApproachRequest {
+  namoenums.OperationState state = 1;
+  SetZPIControllerRequest piControllerParameters = 2;
+  SetBiasVoltageRequest biasVoltage = 3;
+  bool useStepper = 4;
+}
+
+/* The TipApproachResponse message contains status of request and the current
+ * values of controller for each TipApproachRequest parameters. */
+message TipApproachResponse {
+  namoenums.ProtocolStatus status = 1;
+  TipApproachRequest request = 2;
+}

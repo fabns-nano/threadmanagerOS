@@ -1,0 +1,1 @@
+[*] Whenever running scripts, do so at ~/thread_manager/scripts

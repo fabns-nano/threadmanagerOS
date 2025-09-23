@@ -1,0 +1,20 @@
+/** Definition of the StreamExperimentData message. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+import "Measurement.proto";
+import "Point3D.proto";
+
+/* The StreamExperimentData message represents a stream with the flux of
+ * data related to the current experiment. Its contains all data of experiment,
+ * the spatial position of the last reading in the values vector, index of the
+ * most recent reading (that means the last reading in the value vector inside
+ * ExperimentData) and total pixel. */
+message StreamExperimentData {
+  repeated Measurement data = 1;
+  Point3D position = 2;
+  int32 currentIndex = 3;
+  int32 totalPoints = 4;
+  namoenums.ScanDirection scanDirection = 5;
+}

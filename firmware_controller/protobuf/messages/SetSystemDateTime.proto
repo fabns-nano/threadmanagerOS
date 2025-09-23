@@ -1,0 +1,19 @@
+/** Definition of the SetSystemDateTime message. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/timestamp.proto";
+import "namoenumerations.proto";
+
+/* The SetSystemDateTimeRequest message is used by software to configure the
+ * controller's date and time. */
+message SetSystemDateTimeRequest {
+  google.protobuf.Timestamp dateTime = 1;
+}
+
+/* The SetSystemDateTimeResponse message is used by controller to respond to the
+ * software request. */
+message SetSystemDateTimeResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetSystemDateTimeRequest request = 2;
+}

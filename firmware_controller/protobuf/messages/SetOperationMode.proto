@@ -1,0 +1,19 @@
+/** Definition of the SetOperationModeRequest and SetOperationModeResponse
+ * messages.*/
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The SetOperationModeRequest message is used by software to set the operation
+ * mode that the system will perform. */
+message SetOperationModeRequest {
+  namoenums.OperationMode mode = 1;
+}
+
+/* The SetOperationModeResponse message contains status of request and the
+ * current values of SetOperationModeRequest parameters. */
+message SetOperationModeResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetOperationModeRequest request = 2;
+}

@@ -1,0 +1,49 @@
+/** Definition of SetScanRequest and SetScanResponse messages.*/
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+import "Point3D.proto";
+
+/* The SetScanRequest message is used by software to set various properties of a
+ * scan, such as scan type that defines how the sample or equipment is moved
+ * during the experiment, scan area angle [degrees] that rotates the scan area
+ * around its center (This variable is valid for kArea, kProbe and kLine scan
+ * types only), speed in which to move the scan table or the probe during a
+ * scanning procedure [nm/s](This parameter is not used for kTimeSeries), offset
+ * [nm] with a respect to the origin scan table (top left corner), span that
+ * define the phisical size [nm] of a scan along three dimensions (in KTimeSerie
+ * in unsed), time spent to integrate the signal at each pixel [ms] (if
+ * stopToIntegrate is false, this parameter is unused and scanSpeed is used to
+ * define the integration time), number of steps to be taken along each
+ * dimension (The amount of steps are related to the corresponding dimensions in
+ * span), retrace that Indicates wether to stop at each signal before starting
+ * to acquire data (This parameter is not used for kTimeSeries and kProbeZ),
+ * stop to integrate parameter that indicates wether to stop at each signal
+ * before starting to acquire data(This parameter is not used for kTimeSeries
+ * and kProbeZ) and slowScanEnabled parameter that indicates wether to stop at
+ * each signal before starting to acquire data (This parameter is only used for
+ * kArea and kProbe). This message is supposed to be a mirror of the parameters
+ * contained in the namo software scan_config.h file. The ccdReadoutTime
+ * indicates the time [ms] needed by the CCD to become ready for another trigger
+ * after the FIRE signal goes to LOW.*/
+message SetScanRequest {
+  namoenums.ScanModeType mode = 1;
+  double angle = 2;
+  double scanSpeed = 3;
+  Point3D offset = 4;
+  Point3D span = 5;
+  double acquisitionTime = 6;
+  Point3D steps = 7;
+  bool retrace = 8;
+  bool stopToIntegrate = 9;
+  bool slowScanEnabled = 10;
+  double ccdReadoutTime = 11;
+}
+
+/* The SetScanResponse message contains status of request and the current values
+ * of controller for each SetScanRequest parameters.*/
+message SetScanResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetScanRequest request = 2;
+}

@@ -1,0 +1,23 @@
+/** Definition of the SetZPIControllerRequest and SetZPIControllerResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The SetZPIControllerRequest message is used by software to set parameters
+ * regarding pi probe control, such as reference value using in control loop,
+ * integral e proportional gain of z pi control (the units of the parameters
+ * change depending if its AFM or STM). */
+message SetZPIControllerRequest {
+  double setpoint = 1;
+  double iGain = 2;
+  double pGain = 3;
+}
+
+/* The SetZPIControllerResponse message contains status of request and the
+ * current values of controller for each SetZPIControllerRequest parameters. */
+message SetZPIControllerResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetZPIControllerRequest request = 2;
+}

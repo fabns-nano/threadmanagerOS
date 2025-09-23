@@ -1,0 +1,19 @@
+/** Definition of the SetOperationTechniqueRequest and
+ * SetOperationTechniqueResponse messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The SetOperationTechniqueRequest message is used by software to set the
+ * operation technique that the system will perform.*/
+message SetOperationTechniqueRequest {
+  namoenums.OperationTechnique technique = 1;
+}
+
+/* The SetOperationTechniqueResponse message contains status of request and the
+ * current values of SetOperationTechniqueRequest parameters.*/
+message SetOperationTechniqueResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetOperationTechniqueRequest request = 2;
+}

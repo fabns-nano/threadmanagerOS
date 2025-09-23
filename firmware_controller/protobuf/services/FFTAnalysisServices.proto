@@ -1,0 +1,36 @@
+/** Definition of a set of services to make the proper data streams
+ * available to the software to do the fft analysis. */
+
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "StartFinishStream.proto";
+import "StreamRawData.proto";
+import "StreamRawDataType.proto";
+
+service FFTAnalysisService {
+  /*  This service processes a StartFinishStreamRequest message to enable the
+   * FFTAnalysis component to receive a raw data streams. This service returns
+   * a StartFinishStreamResponse which is the received message
+   * (StartFinishStreamRequest) updated. */
+  rpc startFinishStream(StartFinishStreamRequest)
+      returns(StartFinishStreamResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * startFinishStream made previously. */
+  rpc responseStartFinishStream(StartFinishStreamResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StreamRawData message that
+   * contains the data streams collected from the controller. */
+  rpc sendStreamRawData(StreamRawData) returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StreamRawDataTypeRequest message to request all
+   * possible types of streams raw data. This service returns a
+   * StreamRawDataTypeResponse with the types of streams raw data.  */
+  rpc getStreamRawDataType(google.protobuf.Empty) returns(StreamRawDataType) {}
+  /*  This service processes a message sent by the controller in response to a
+   * getStreamRawDataType made previously. */
+  rpc responseStreamRawDataType(StreamRawDataType)
+      returns(google.protobuf.Empty) {}
+}

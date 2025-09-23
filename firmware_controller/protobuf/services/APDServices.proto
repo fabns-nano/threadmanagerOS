@@ -1,0 +1,18 @@
+/** Definition of a set of services to handle ON/OFF state and stream of
+ *  raw data from multiple APDs. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "OnOffDevice.proto";
+
+service APDService {
+  /*  This service processes an OnOffDeviceRequest message to turn on or turn
+   * off a device (specified by the IdOfDevice field of the message). This
+   * service returns an OnOffDeviceResponse which is the received message
+   * (OnOffDeviceRequest) updated. */
+  rpc setAPDState(OnOffDeviceRequest) returns(OnOffDeviceResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * setAPDState made previously. */
+  rpc responseAPDState(OnOffDeviceResponse) returns(google.protobuf.Empty) {}
+}

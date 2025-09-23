@@ -1,0 +1,14 @@
+/** Definition of the Device message.*/
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/*  This message contains the controller device. The field id specifys the
+ * controller device type and the second contains device specific type index.
+ * The field idx is only used for devices that have more than one of the same
+ * type. */
+message Device {
+  namoenums.IdOfDevice id = 1;
+  int32 idx = 2;
+}

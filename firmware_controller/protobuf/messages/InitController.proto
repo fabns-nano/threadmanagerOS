@@ -1,0 +1,23 @@
+/** Definition of the InitControllerRequest and InitControllerResponse
+ * messages.*/
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* The InitControllerRequest message is the first message that software should
+ * send to the controller, it's contains controller initialization mode,
+ * operation technique, and the rate to send stream monitor data. */
+message InitControllerRequest {
+  namoenums.OperationMode operation_mode = 1;
+  namoenums.OperationTechnique operation_technique = 2;
+  double streamMonitorDataSampleRate = 3;
+}
+
+/* The InitControllerResponse message contains status of request and the current
+ * values of controller for each InitControllerRequest parameters.*/
+message InitControllerResponse {
+  namoenums.ProtocolStatus status = 1;
+  namoenums.ControllerState state = 2;
+  InitControllerRequest request = 3;
+}

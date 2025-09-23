@@ -1,0 +1,246 @@
+flowchart TD
+  subgraph ControllerService
+    ControllerService_initController["initController"]
+    ControllerService_responseInitController["responseInitController"]
+    ControllerService_setOperationMode["setOperationMode"]
+    ControllerService_responseOperationMode["responseOperationMode"]
+    ControllerService_setOperationTechnique["setOperationTechnique"]
+    ControllerService_responseOperationTechnique["responseOperationTechnic"]
+    subgraph Standalone
+        subgraph noResponse
+            ControllerService_NoOp["NoOp"]
+            ControllerService_sendProtocolVersion["sendProtocolVersion"]
+            ControllerService_sendDeviceReport["sendDeviceReport"]
+            ControllerService_sendStreamMonitorData["sendStreamMonitorData"]
+            ControllerService_sendControllerGeneralInformation["sendControllerGeneralInformation"]
+            ControllerService_sendSystemNotification["sendSystemNotification"]
+            
+        end
+        ControllerService_setSystemDateTime["setSystemDateTime"] --> ControllerService_responseSystemDateTime["responseSystemDateTime"]
+        ControllerService_setHighVoltagePowerSupply["setHighVoltagePowerSupply"] --> ControllerService_responseHighVoltagePowerSupply["responseHighVoltagePowerSupply"]
+        ControllerService_getControllerSystemLog["getControllerSystemLog"] --> ControllerService_responseControllerSystemLog["responseControllerSystemLog"]
+    end
+  end
+  subgraph AFMService
+    AFMService_setPLLState["setPLLState"]
+    AFMService_responseSetPLLState["responseSetPLLState"]
+    AFMService_setTuneStrayCapacitance["setTuneStrayCapacitance"]
+    AFMService_responseSetTuneStrayCapacitance["responseSetTuneStrayCapacitance"]
+    AFMService_setTuneFeedbackState["setTuneFeedbackState"]
+    AFMService_responseSetTuneFeedbackState["responseSetTuneFeedbackState"]
+    AFMService_setTuneFeedback["setTuneFeedback"]
+    AFMService_responseSetTuneFeedback["responseSetTuneFeedback"]
+    AFMService_setFrequencySweepParameters["setFrequencySweepParameters"]
+    AFMService_responseSetFrequencySweepParameters["responseSetFrequencySweepParameters"]
+    AFMService_setPLLPIController["setPLLPIController"]
+    AFMService_responsePLLPIController["responsePLLPIController"]
+    AFMService_setPLLControlMode["setPLLControlMode"]
+    AFMService_responsePLLControlMode["responsePLLControlMode"]
+    AFMService_startFinishFrequencySweep["startFinishFrequencySweep"]
+    AFMService_responseStartFinishFrequencySweep["responseStartFinishFrequencySweep"]
+    AFMService_startFinishStream["startFinishStream"]
+    AFMService_responseStartFinishStream["responseStartFinishStream"]
+    AFMService_sendStreamRawData["sendStreamRawData"]
+  end
+  subgraph APDService
+    APDService_setAPDState["setAPDState"]
+    APDService_responseSetAPDState["responseSetAPDState"]
+  end
+  subgraph FFTAnalysisService
+    FFTAnalysisService_startFinishStream["startFinishStream"]
+    FFTAnalysisService_responseStartFinishStream["responseStartFinishStream"]
+    FFTAnalysisService_sendStreamRawData["sendStreamRawData"]
+    FFTAnalysisService_setFFTParameters["setFFTParameters"]
+    FFTAnalysisService_responseFFTParameters["responseFFTParameters"]
+  end
+  subgraph IlluminationService
+    IlluminationService_setIlluminationState["setIlluminationState"]
+    IlluminationService_responseSetIlluminationState["responseSetIlluminationState"]
+  end
+  subgraph LaserService
+    LaserService_setLaserState["setLaserState"]
+    LaserService_responseSetLaserState["responseSetLaserState"]
+    LaserService_setLaserDensityFilter["setLaserDensityFilter"]
+    LaserService_responseSetLaserDensityFilter["responseSetLaserDensityFilter"]
+  end
+  subgraph NanoscopeService
+    NanoscopeService_setCalibrationValues["setCalibrationValues"]
+    NanoscopeService_getCalibrationValues["getCalibrationValues"]
+    NanoscopeService_responseCalibrationValues["responseCalibrationValues"]
+    NanoscopeService_startFinishStream["startFinishStream"]
+    NanoscopeService_responseStartFinishStream["responseStartFinishStream"]
+  end
+  subgraph OsciloscopeService
+    OsciloscopeService_startFinishStream["startFinishStream"]
+    OsciloscopeService_responseStartFinishStream["responseStartFinishStream"]
+    OsciloscopeService_sendStreamRawData["sendStreamRawData"]
+    OsciloscopeService_setTipApproach["setTipApproach"]
+    OsciloscopeService_responseTipApproach["responseTipApproach"]
+  end
+  subgraph ProbeService
+    ProbeService_setZPIController["setZPIController"]
+    ProbeService_responseZPIController["responseZPIController"]
+    ProbeService_moveElement["moveElement"]
+    ProbeService_responseMoveElement["responseMoveElement"]
+    ProbeService_setSlope["setSlope"]
+    ProbeService_responseSetSlope["responseSetSlope"]
+    ProbeService_setTipApproach["setTipApproach"]
+    ProbeService_responseTipApproach["responseTipApproach"]
+    ProbeService_setCalibrationValues["setCalibrationValues"]
+    ProbeService_responseCalibrationValues["responseCalibrationValues"]
+    ProbeService_getCalibrationValues["getCalibrationValues"]
+    ProbeService_startFinishStream["startFinishStream"]
+    ProbeService_responseStartFinishStream["responseStartFinishStream"]
+    ProbeService_sendStreamRawData["sendStreamRawData"]
+    ProbeService_sendProbeStatus["sendProbeStatus"]
+  end
+  subgraph ScanheadService
+    ScanheadService_moveElement["moveElement"]
+    ScanheadService_responseMoveElement["responseMoveElement"]
+    ScanheadService_setCalibrationValues["setCalibrationValues"]
+    ScanheadService_responseCalibrationValues["responseCalibrationValues"]
+    ScanheadService_startFinishStream["startFinishStream"]
+    ScanheadService_responseStartFinishStream["responseStartFinishStream"]
+    ScanheadService_sendStreamRawData["sendStreamRawData"]
+    ScanheadService_sendScanheadStatus["sendScanheadStatus"]
+  end
+  subgraph ScanService
+    ScanService_moveElement["moveElement"]
+    ScanService_responseMoveElement["responseMoveElement"]
+    ScanService_setCalibrationValues["setCalibrationValues"]
+    ScanService_responseCalibrationValues["responseCalibrationValues"]
+    ScanService_startFinishStream["startFinishStream"]
+    ScanService_responseStartFinishStream["responseStartFinishStream"]
+    ScanService_sendStreamRawData["sendStreamRawData"]
+    ScanService_setScanParameters["setScanParameters"]
+    ScanService_responseSetScanParameters["responseSetScanParameters"]
+    ScanService_startFinishScan["startFinishScan"]
+    ScanService_responseStartFinishScan["responseStartFinishScan"]
+    ScanService_sendScanData["sendScanData"]
+    ScanService_sendScanStatus["sendScanStatus"]
+  end
+  subgraph STMService
+    STMService_setBiasVoltage["setBiasVoltage"]
+    STMService_responseBiasVoltage["responseBiasVoltage"]
+    STMService_setTuneSTMSecondStageGain["setTuneSTMSecondStageGain"]
+    STMService_responseTuneSTMSecondStageGain["responseTuneSTMSecondStageGain"]
+    STMService_startFinishStream["startFinishStream"]
+    STMService_responseStartFinishStream["responseStartFinishStream"]
+    STMService_setCalibrationValues["setCalibrationValues"]
+    STMService_getCalibrationValues["getCalibrationValues"]
+    STMService_responseCalibrationValues["responseCalibrationValues"]
+    STMService_sendStreamRawData["sendStreamRawData"]
+  end
+
+  %% inferred edges (heuristic)
+
+  ControllerService_initController --> ControllerService_responseInitController
+  ControllerService_responseInitController --> ControllerService_setOperationMode
+  ControllerService_responseInitController --> ControllerService_setOperationTechnique
+
+  ControllerService_setOperationMode --> ControllerService_responseOperationMode
+  ControllerService_responseOperationMode --> APDService_setAPDState
+  ControllerService_responseOperationMode --> AFMService_setPLLState
+  ControllerService_responseOperationMode --> AFMService_setTuneStrayCapacitance
+  ControllerService_responseOperationMode --> AFMService_setTuneFeedbackState
+  ControllerService_responseOperationMode --> AFMService_setTuneFeedback
+  ControllerService_responseOperationMode --> AFMService_setFrequencySweepParameters
+  ControllerService_responseOperationMode --> AFMService_setPLLPIController
+  ControllerService_responseOperationMode --> AFMService_setPLLControlMode
+  ControllerService_responseOperationMode --> ProbeService_setZPIController
+  ControllerService_responseOperationMode --> ProbeService_setSlope
+  ControllerService_responseOperationMode --> ProbeService_setCalibrationValues
+  ControllerService_responseOperationMode --> ProbeService_setTipApproach
+  ControllerService_responseOperationMode --> STMService_setBiasVoltage
+  ControllerService_responseOperationMode --> STMService_setTuneSTMSecondStageGain
+  ControllerService_responseOperationMode --> STMService_setCalibrationValues
+  ControllerService_responseOperationMode --> NanoscopeService_setCalibrationValues
+  ControllerService_responseOperationMode --> ScanService_setScanParameters
+
+  ControllerService_setOperationTechnique --> ControllerService_responseOperationTechnique
+  ControllerService_responseOperationTechnique --> AFMService_startFinishStream
+  ControllerService_responseOperationTechnique --> ProbeService_moveElement
+  ControllerService_responseOperationTechnique --> FFTAnalysisService_startFinishStream
+  ControllerService_responseOperationTechnique --> AFMService_sendStreamRawData
+  ControllerService_responseOperationTechnique --> AFMService_startFinishFrequencySweep
+  ControllerService_responseOperationTechnique --> OsciloscopeService_startFinishStream
+  ControllerService_responseOperationTechnique --> ProbeService_startFinishStream
+  ControllerService_responseOperationTechnique --> ProbeService_sendProbeStatus
+  ControllerService_responseOperationTechnique --> ScanheadService_moveElement
+  ControllerService_responseOperationTechnique --> ScanService_moveElement
+  ControllerService_responseOperationTechnique --> STMService_startFinishStream
+  ControllerService_responseOperationTechnique --> STMService_sendStreamRawData
+  ControllerService_responseOperationTechnique --> NanoscopeService_startFinishStream
+
+  AFMService_setPLLState --> AFMService_responseSetPLLState
+  AFMService_setTuneStrayCapacitance --> AFMService_responseSetTuneStrayCapacitance
+  AFMService_setTuneFeedbackState --> AFMService_responseSetTuneFeedbackState
+  AFMService_setTuneFeedback --> AFMService_responseSetTuneFeedback
+  AFMService_setFrequencySweepParameters --> AFMService_responseSetFrequencySweepParameters
+  AFMService_startFinishFrequencySweep --> AFMService_responseStartFinishFrequencySweep
+  AFMService_setPLLPIController --> AFMService_responsePLLPIController
+  AFMService_setPLLControlMode --> AFMService_responsePLLControlMode
+  AFMService_startFinishStream --> AFMService_responseStartFinishStream
+  AFMService_startFinishStream --> AFMService_sendStreamRawData
+  
+  APDService_setAPDState --> APDService_responseSetAPDState
+  APDService_setAPDState --> STMService_startFinishStream
+
+  FFTAnalysisService_startFinishStream --> FFTAnalysisService_responseStartFinishStream
+  FFTAnalysisService_setFFTParameters --> FFTAnalysisService_responseFFTParameters
+  FFTAnalysisService_startFinishStream --> FFTAnalysisService_sendStreamRawData
+  FFTAnalysisService_setFFTParameters -->  FFTAnalysisService_startFinishStream 
+
+  IlluminationService_setIlluminationState --> IlluminationService_responseSetIlluminationState
+
+  LaserService_setLaserState --> LaserService_responseSetLaserState
+  LaserService_setLaserDensityFilter --> LaserService_responseSetLaserDensityFilter
+  LaserService_setLaserState --> LaserService_setLaserDensityFilter
+
+  NanoscopeService_setCalibrationValues --> NanoscopeService_startFinishStream
+  NanoscopeService_setCalibrationValues --> STMService_setBiasVoltage
+  NanoscopeService_setCalibrationValues --> FFTAnalysisService_startFinishStream
+  NanoscopeService_getCalibrationValues --> NanoscopeService_responseCalibrationValues
+  NanoscopeService_startFinishStream --> NanoscopeService_responseStartFinishStream
+
+  OsciloscopeService_startFinishStream --> OsciloscopeService_responseStartFinishStream
+  OsciloscopeService_setTipApproach --> OsciloscopeService_responseTipApproach
+  OsciloscopeService_startFinishStream --> OsciloscopeService_sendStreamRawData
+
+  ProbeService_setZPIController --> ProbeService_responseZPIController
+  ProbeService_moveElement --> ProbeService_responseMoveElement
+  ProbeService_setSlope --> ProbeService_responseSetSlope
+  ProbeService_setTipApproach --> ProbeService_responseTipApproach
+  ProbeService_setCalibrationValues --> ProbeService_responseCalibrationValues
+  ProbeService_startFinishStream --> ProbeService_responseStartFinishStream
+  ProbeService_startFinishStream --> ProbeService_sendStreamRawData
+
+  ScanheadService_moveElement --> ScanheadService_responseMoveElement
+  ScanheadService_setCalibrationValues --> ScanheadService_responseCalibrationValues
+  ScanheadService_startFinishStream --> ScanheadService_responseStartFinishStream
+  ScanheadService_startFinishStream --> ScanheadService_sendStreamRawData
+
+  ScanService_moveElement --> ScanService_responseMoveElement
+  ScanService_setCalibrationValues --> ScanService_responseCalibrationValues
+  ScanService_setCalibrationValues --> ScanService_startFinishStream
+  ScanService_startFinishStream --> ScanService_responseStartFinishStream
+  ScanService_startFinishStream --> ScanService_sendStreamRawData
+  ScanService_setScanParameters --> ScanService_setCalibrationValues
+  ScanService_setScanParameters --> ScanService_responseSetScanParameters
+  ScanService_startFinishScan --> ScanService_responseStartFinishScan
+  ScanService_sendScanData --> ScanService_sendScanStatus
+
+  STMService_setBiasVoltage --> STMService_responseBiasVoltage
+  STMService_setTuneSTMSecondStageGain --> STMService_responseTuneSTMSecondStageGain
+  STMService_startFinishStream --> STMService_responseStartFinishStream
+  STMService_startFinishStream --> STMService_sendStreamRawData
+  STMService_setCalibrationValues --> STMService_responseCalibrationValues
+
+
+
+
+
+
+ 
+
+

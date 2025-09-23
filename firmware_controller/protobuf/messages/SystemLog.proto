@@ -1,0 +1,20 @@
+/** Definition of the SystemLog message. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/timestamp.proto";
+import "namoenumerations.proto";
+import "SystemNotification.proto";
+
+/* The SystemLogRequest message is used by software to request the controller
+ * log from a certain date. */
+message SystemLogRequest {
+  google.protobuf.Timestamp beginningOfLog = 1;
+}
+
+/* The SystemLogResponse message is used by controller to respond to the
+ * software request with its log from the requested date. */
+message SystemLogResponse {
+  namoenums.ProtocolStatus status = 1;
+  repeated SystemNotification log = 2;
+}

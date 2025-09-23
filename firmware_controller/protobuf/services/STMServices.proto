@@ -1,0 +1,62 @@
+/** Definition of a set of services to handle STM specific configuration
+ * such as STM amplifier gain and mode of operation. */
+syntax = "proto3";
+package NamoComm;
+
+import "google/protobuf/empty.proto";
+import "CalibrationValues.proto";
+import "SetBiasVoltage.proto";
+import "StartFinishStream.proto";
+import "StreamRawData.proto";
+import "TuneSTMSecondStageGain.proto";
+
+service STMService {
+  /*  This service processes an SetBiasVoltageRequest message to set the
+   * absolute amplitude of the bias voltage given in [mV]. Additionally, a sign
+   * for the voltage input must be specified and the absolute value should
+   * always be greated than 0 as not to crash the tip. */
+  rpc setBiasVoltage(SetBiasVoltageRequest) returns(SetBiasVoltageResponse) {}
+  /* This service processes a message sent by the controller in response to a
+   * setBiasVoltage made previously. */
+  rpc responseBiasVoltage(SetBiasVoltageResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes an SetTuneSTMSecondStageGain message to set the
+   * absolute gain of the second stage. */
+   rpc setTuneSTMSecondStageGain(TuneSTMSecondStageGainRequest) returns(TuneSTMSecondStageGainResponse) {}
+   /* This service processes a message sent by the controller in response to a
+    * setTuneSTMSecondStageGain made previously. */
+   rpc responseTuneSTMSecondStageGain(TuneSTMSecondStageGainResponse)
+       returns(google.protobuf.Empty) {}
+ 
+       
+  /*  This service processes a StartFinishStreamRequest message to enable the
+   * Osciloscope component access to the data streams. This service returns a
+   * StartFinishStreamResponse which is the received message
+   * (StartFinishStreamRequest) updated.*/
+  rpc startFinishStream(StartFinishStreamRequest)
+      returns(StartFinishStreamResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * startFinishStream made previously. */
+  rpc responseStartFinishStream(StartFinishStreamResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a CalibrationValuesRequest message to send the
+   * calibration data of the controller. This sets the gain of tunneling current
+   * amplitude[V/nA] . This service returns a CalibrationValuesResponse which is
+   * the received message (CalibrationValuesResponse) updated. */
+  rpc setCalibrationValues(CalibrationValuesRequest)
+      returns(CalibrationValuesResponse) {}
+  /*  This service processes a getCalibrationValuesRequest message to get the
+   * calibration data of the controller. */
+  rpc getCalibrationValues(CalibrationValuesRequest)
+      returns(CalibrationValuesResponse) {}
+  /*  This service processes a message sent by the controller in response to a
+   * getCalibrationValues made previously. */
+  rpc responseCalibrationValues(CalibrationValuesResponse)
+      returns(google.protobuf.Empty) {}
+
+  /*  This service processes a StreamRawData message that contains the data
+   * streams collected from the controller.*/
+  rpc sendStreamRawData(StreamRawData) returns(google.protobuf.Empty) {}
+}

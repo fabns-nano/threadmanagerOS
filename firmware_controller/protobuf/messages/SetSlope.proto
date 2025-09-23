@@ -1,0 +1,23 @@
+/** Definition of SetSlopeRequest and SetSlopeResponse
+ * messages. */
+syntax = "proto3";
+package NamoComm;
+
+import "Point2D.proto";
+import "namoenumerations.proto";
+
+/* The SetSlopeRequest message is used to set xy slope used by probe movement.
+ * It is a pre-defined voltage ramp applied to the piezo during the scan to
+ * compensate for a known slope of the substrate (ramp = f(x,y)). These values
+ * are given in slope percentage.
+ * (See https://en.wikipedia.org/wiki/Grade_(slope)) */
+message SetSlopeRequest {
+  Point2D slope = 1;
+}
+
+/* The SetSlopeResponse message contains status of request and the current
+ * values of slopes for each parameters.*/
+message SetSlopeResponse {
+  namoenums.ProtocolStatus status = 1;
+  SetSlopeRequest request = 2;
+}

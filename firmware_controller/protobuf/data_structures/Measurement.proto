@@ -1,0 +1,17 @@
+/** Definitions of the Measurement message. */
+syntax = "proto3";
+package NamoComm;
+
+import "namoenumerations.proto";
+
+/* This message contains the data structure of a measure. The first field
+ * specify the type of measurement, the second contains measure specific type
+ * index. The second argument is only used for measures that have more than one
+ * of the same type. The third field represents unit of measurement and the
+ * fourth contains the actual values ​​of the measurement. */
+message Measurement {
+  namoenums.IdOfMeasure id = 1;
+  int32 idx = 2;
+  namoenums.IdOfUnit unit = 3;
+  repeated float values = 4;
+}
