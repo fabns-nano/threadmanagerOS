@@ -1,118 +1,104 @@
-cmake_minimum_required(VERSION 3.15)
-project(test_progs LANGUAGES CXX)
+# cmake_minimum_required(VERSION 3.16)
+# project(test_validations LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
-add_compile_options(-Wall -Wextra -Wpedantic -lprotobuf)
+add_compile_options(-Wall -Wextra -Wpedantic)
 
-set(CMAKE_PREFIX_PATH "~/grpc" "~/grpc/third_party/protobuf" ${CMAKE_PREFIX_PATH})
-set(SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src")
-set(INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../include")
-set(PROTO_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../protobuf")
-set(GRPC_DIR "~/grpc/cmake")
+# validations are at project-root/tests/validations
+set(VALIDATIONS_DIR "${CMAKE_SOURCE_DIR}/tests/validations")
 
+# generated proto headers live in top-level build/generated_protos
+set(GENERATED_PROTO_DIR "${CMAKE_BINARY_DIR}/generated_protos")
+set(PROJECT_INCLUDE_DIR "${CMAKE_SOURCE_DIR}/include")
 
-# Use pkg-config for Protobuf
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(PROTOBUF REQUIRED protobuf)
-include_directories(${PROTOBUF_INCLUDE_DIRS})
-link_directories(${PROTOBUF_LIBRARY_DIRS})
-
-# Use pkg-config for gRPC
-pkg_check_modules(GRPC REQUIRED grpc++)
-include_directories(${GRPC_INCLUDE_DIRS})
-link_directories(${GRPC_LIBRARY_DIRS})
-
-# Set paths to gRPC and Protobuf config files explicitly
-# set(CMAKE_PREFIX_PATH "/home/mark956/grpc/cmake/build" ${CMAKE_PREFIX_PATH})
-# set(Protobuf_DIR "/home/mark956/grpc/cmake/protobuf")  # Adjust path if needed
-
+pkg_check_modules(GPIOD QUIET libgpiod)
 
 find_package(Protobuf REQUIRED)
 find_package(gRPC CONFIG REQUIRED)
+# find_package(yaml-cpp CONFIG REQUIRED)
 
-message(STATUS "gRPC include dirs: ${gRPC_INCLUDE_DIRS}")
-message(STATUS "gRPC libraries: ${gRPC_LIBRARIES}")
-message(STATUS "Protobuf include dirs: ${Protobuf_INCLUDE_DIRS}")
-message(STATUS "Protobuf libraries: ${Protobuf_LIBRARIES}")
-
-file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS "${SRC_DIR}/*.cpp") # Collect *.cpp in /tests/src
-file(GLOB_RECURSE PROTO_FILES CONFIGURE_DEPENDS "${PROTO_DIR}/*.proto")
-
-if (PROTO_FILES)
-#   message(STATUS "Proto files: ${PROTO_FILES}")
-  protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
-  # grpc_generate_cpp is available when gRPC CMake package exposes it
-  if (DEFINED grpc_generate_cpp)
-    grpc_generate_cpp(GRPC_SRCS GRPC_HDRS ${PROTO_FILES})
-  else()
-    # Fallback: try invoking protoc+grpc_cpp_plugin manually
-    message(STATUS "grpc_generate_cpp not provided by gRPC CMake. Using manual protoc fallback.")
-    set(GRPC_SRCS "")
-    set(GRPC_HDRS "")
-    foreach(proto ${PROTO_FILES})
-      get_filename_component(proto_name ${proto} NAME_WE)
-      set(out_src "${CMAKE_CURRENT_BINARY_DIR}/${proto_name}.grpc.pb.cc")
-      set(out_hdr "${CMAKE_CURRENT_BINARY_DIR}/${proto_name}.grpc.pb.h")
-      add_custom_command(
-        OUTPUT ${out_src} ${out_hdr}
-        COMMAND ${Protobuf_PROTOC_EXECUTABLE}
-               --plugin=protoc-gen-grpc=`which grpc_cpp_plugin`
-               --grpc_out=${CMAKE_CURRENT_BINARY_DIR}
-               -I ${PROTO_DIR}
-               ${proto}
-        DEPENDS ${proto}
-      )
-      list(APPEND GRPC_SRCS ${out_src})
-      list(APPEND GRPC_HDRS ${out_hdr})
-    endforeach()
-  endif()
+# choose canonical imported targets / fallbacks
+if (TARGET gRPC::grpc++)
+  set(_GRPC_TARGET gRPC::grpc++)
+elseif (DEFINED GRPC_LIBRARIES)
+  set(_GRPC_TARGET ${GRPC_LIBRARIES})
 else()
-  message(WARNING "No .proto files found in ${PROTO_DIR}")
-  set(PROTO_SRCS "")
-  set(PROTO_HDRS "")
-  set(GRPC_SRCS "")
-  set(GRPC_HDRS "")
+  message(FATAL_ERROR "gRPC target not found.")
 endif()
 
-# ---- Build proto library (if any generated or pre-generated sources)
-# If already committed .pb.cc/.grpc.pb.cc inside protobuf/, can use the
-# PROTO_COMMITTED option below to include them instead of generating.
-option(PROTO_COMMITTED "Use pre-generated .pb.cc/.grpc.pb.cc inside protobuf/" OFF)
-
-if (PROTO_COMMITTED)
-  file(GLOB_RECURSE PREGEN_PROTO_SRCS CONFIGURE_DEPENDS "${PROTO_DIR}/*.pb.cc" "${PROTO_DIR}/*.grpc.pb.cc")
-  list(APPEND PROTO_SRCS ${PREGEN_PROTO_SRCS})
+if (TARGET Protobuf::libprotobuf)
+  set(_PROTOBUF_TARGET Protobuf::libprotobuf)
+elseif (TARGET Protobuf::protobuf)
+  set(_PROTOBUF_TARGET Protobuf::protobuf)
+elseif (DEFINED Protobuf_LIBRARIES)
+  set(_PROTOBUF_TARGET ${Protobuf_LIBRARIES})
+else()
+  message(FATAL_ERROR "Protobuf target not found.")
 endif()
 
-if (PROTO_SRCS)
-  add_library(proto_lib STATIC ${PROTO_SRCS} ${PROTO_HDRS} ${GRPC_SRCS} ${GRPC_HDRS})
-  target_include_directories(proto_lib PUBLIC
-    ${CMAKE_CURRENT_BINARY_DIR}  # generated headers
-    ${Protobuf_INCLUDE_DIRS}
-  )
-  target_link_libraries(proto_lib PUBLIC ${Protobuf_LIBRARIES} gRPC::grpc++)
+# if (TARGET yaml-cpp)
+#   set(_YAMLCPP_TARGET yaml-cpp)
+# elseif (TARGET yaml-cpp::yaml-cpp)
+#   set(_YAMLCPP_TARGET yaml-cpp::yaml-cpp)
+# elseif (TARGET YAML::YAML)
+#   set(_YAMLCPP_TARGET YAML::YAML)
+# else()
+#   set(_YAMLCPP_TARGET yaml-cpp) # best-effort fallback
+# endif()
+
+if (GPIOD_FOUND)
+  set(_GPIOD_INCLUDE ${GPIOD_INCLUDE_DIRS})
+  set(_GPIOD_LIBS ${GPIOD_LIBRARIES})
+  set(_GPIOD_CFLAGS ${GPIOD_CFLAGS_OTHER})
+else()
+  set(_GPIOD_INCLUDE "")
+  set(_GPIOD_LIBS "")
+  set(_GPIOD_CFLAGS "")
 endif()
 
-add_executable(
-	grpc_server
-    src/grpc_server.cpp
-)
-target_include_directories(grpc_server PRIVATE ${INCLUDE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(grpc_server PRIVATE proto_lib)
-target_link_libraries(grpc_server PRIVATE gRPC::grpc++)
-target_include_directories(grpc_server PRIVATE ${GPIOD_INCLUDE_DIRS})
-target_link_libraries(grpc_server PRIVATE ${GPIOD_LIBRARIES})
-target_compile_options(grpc_server PRIVATE ${GPIOD_CFLAGS_OTHER})
+# Find validation sources (single-level)
+file(GLOB VALIDATION_SOURCES CONFIGURE_DEPENDS "${VALIDATIONS_DIR}/*.cpp")
 
-add_executable(
-	grpc_client
-	src/grpc_client.cpp
-)
-target_include_directories(grpc_client PRIVATE ${INCLUDE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
-target_link_libraries(grpc_client PRIVATE proto_lib)
-target_link_libraries(grpc_client PRIVATE gRPC::grpc++)
-target_include_directories(grpc_client PRIVATE ${GPIOD_INCLUDE_DIRS})
-target_link_libraries(grpc_client PRIVATE ${GPIOD_LIBRARIES})
-target_compile_options(grpc_client PRIVATE ${GPIOD_CFLAGS_OTHER})
+if (NOT VALIDATION_SOURCES)
+  message(STATUS "No validation sources found in ${VALIDATIONS_DIR}.")
+else()
+  foreach(_src IN LISTS VALIDATION_SOURCES)
+    get_filename_component(_exe_name ${_src} NAME_WE)
+    message(STATUS "Adding validation executable: ${_exe_name} -> ${_src}")
+
+    add_executable(${_exe_name} ${_src})
+
+    # ensure generated headers are visible
+    target_include_directories(${_exe_name} PRIVATE
+      ${PROJECT_INCLUDE_DIR}
+      ${GENERATED_PROTO_DIR}
+      ${Protobuf_INCLUDE_DIRS}
+      ${GRPC_INCLUDE_DIRS}
+      ${_GPIOD_INCLUDE}
+    )
+
+    # link against proto_lib (must exist in top-level CMake), grpc/protobuf/yaml/gpiod
+    target_link_libraries(${_exe_name} PRIVATE
+      proto_lib               # contains compiled .pb.cc and .grpc.pb.cc
+      ${_GRPC_TARGET}
+      ${_PROTOBUF_TARGET}
+      # ${_YAMLCPP_TARGET}
+      ${_GPIOD_LIBS}
+    )
+
+    # ensure we build proto_lib first
+    add_dependencies(${_exe_name} proto_lib)
+
+    if (_GPIOD_CFLAGS)
+      target_compile_options(${_exe_name} PRIVATE ${_GPIOD_CFLAGS})
+    endif()
+
+    # place executables in top-level build folder
+    set_target_properties(${_exe_name} PROPERTIES
+      RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    )
+  endforeach()
+endif()

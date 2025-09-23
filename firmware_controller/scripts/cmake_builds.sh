@@ -65,8 +65,25 @@ cd ..
 
 # Run CMake in Debug directory
 echo "[+] Configuring Debug build... (scripts/build_debug_config.log)" 
-cmake -S . -B $DEBUG_DIR -DCMAKE_BUILD_TYPE=Debug | tee scripts/build_debug_config.log
-cmake --build $DEBUG_DIR --config Debug --target ThreadManager -j$(nproc) | tee -a scripts/build_debug_config.log
+#cmake -S . -B $DEBUG_DIR -DCMAKE_BUILD_TYPE=Debug | tee scripts/build_debug_config.log
+#cmake --build $DEBUG_DIR --config Debug --target ThreadManager -j$(nproc) | tee -a scripts/build_debug_config.log
+#cmake --build $DEBUG_DIR --config Debug  -j$(nproc) | tee -a scripts/build_debug_config.log
+
+
+# ----
+
+# configure (keep your vcpkg toolchain if you use it)
+cmake -S . -B "$DEBUG_DIR" -DCMAKE_BUILD_TYPE=Debug \
+  -DCMAKE_TOOLCHAIN_FILE=/home/frodo/vcpkg/scripts/buildsystems/vcpkg.cmake \
+  | tee scripts/build_debug_config.log
+
+# generate protos first (guarantees headers exist)
+cmake --build "$DEBUG_DIR" --target generate_protos --parallel "$(nproc)" | tee -a scripts/build_debug_config.log
+
+# now build everything
+cmake --build "$DEBUG_DIR" --parallel "$(nproc)" | tee -a scripts/build_debug_config.log
+
+# ----
 
 # echo "Release build configured. To build the ELF binary, run:"
 # echo "  cd .$RELEASE_DIR && make"
@@ -78,3 +95,6 @@ cmake --build $DEBUG_DIR --config Debug --target ThreadManager -j$(nproc) | tee 
 
 echo "[+] Builds configured. To rebuild the ELF binary, run:"
 echo "  cd .$DEBUG_DIR && make"
+
+
+

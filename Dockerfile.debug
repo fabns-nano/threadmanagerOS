@@ -1,39 +1,20 @@
-# ARGUMENTS --------------------------------------------------------------------
-##
-# Board architecture
-##
-ARG IMAGE_ARCH=arm64
 
-
-
-##
-# Base container version
-##
-ARG BASE_VERSION=4
-
-##
-# Debug port
-##
-ARG DEBUG_SSH_PORT=
-
-##
-# Run as
-##
-ARG SSHUSERNAME=
-
-##
-# Application root directory inside the container
-##
-ARG APP_ROOT=
 
 # BUILD ------------------------------------------------------------------------
-##
-# Deploy Step
-##
-FROM --platform=linux/${IMAGE_ARCH} \
+    ##
+    # Deploy Step
+    ##
+    ARG IMAGE_ARCH=arm64
+    ARG BASE_VERSION=4
+    FROM --platform=linux/${IMAGE_ARCH} \
     torizon/debian:${BASE_VERSION} AS debug
-
-ARG IMAGE_ARCH
+    
+# ARGUMENTS --------------------------------------------------------------------
+# default build args (safe defaults)
+ARG SSHUSERNAME=root
+ARG DEBUG_SSH_PORT=22
+ENV SSHUSERNAME=${SSHUSERNAME}
+ENV DEBUG_SSH_PORT=${DEBUG_SSH_PORT}
 ARG DEBUG_SSH_PORT
 ARG SSHUSERNAME
 ARG APP_ROOT
@@ -101,19 +82,35 @@ RUN apt-get -q -y update && \
 
 # create folders needed for the different components
 # configures SSH access to the container and sets environment by default
-RUN mkdir /var/run/sshd && \
-    sed 's@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so@g' \
-        -i /etc/pam.d/sshd && \
-    if test $SSHUSERNAME != root ; \
-        then mkdir -p /home/$SSHUSERNAME/.ssh ; \
-        else mkdir -p /root/.ssh ; fi && \
+RUN mkdir -p /var/run/sshd && \
+    sed 's@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so@g' -i /etc/pam.d/sshd && \
+    # ensure SSHUSERNAME is defined (fallback to root)
+    if [ -z "${SSHUSERNAME}" ]; then SSHUSERNAME=root; fi && \
+    # create home/.ssh for user (create user if missing)
+    if [ "${SSHUSERNAME}" != "root" ]; then \
+        if ! id "${SSHUSERNAME}" >/dev/null 2>&1; then \
+            adduser --disabled-password --gecos "" "${SSHUSERNAME}"; \
+        fi; \
+        mkdir -p "/home/${SSHUSERNAME}/.ssh"; \
+    else \
+        mkdir -p /root/.ssh; \
+    fi && \
     echo "PermitUserEnvironment yes" >> /etc/ssh/sshd_config && \
     echo "PermitRootLogin yes" >> /etc/ssh/sshd_config && \
     echo "Port ${DEBUG_SSH_PORT}" >> /etc/ssh/sshd_config && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
     echo "PermitEmptyPasswords yes" >> /etc/ssh/sshd_config && \
-    su -c "env" $SSHUSERNAME > /etc/environment && \
-    echo "$SSHUSERNAME:" | chpasswd -e
+    # write environment (try requested user, fallback to root)
+    if id "${SSHUSERNAME}" >/dev/null 2>&1; then \
+        su -c "env" "${SSHUSERNAME}" > /etc/environment || su -c "env" root > /etc/environment ; \
+    else \
+        su -c "env" root > /etc/environment ; \
+    fi && \
+    # make the account passwordless if it exists (so no chpasswd failure)
+    if id "${SSHUSERNAME}" >/dev/null 2>&1; then \
+        passwd -d "${SSHUSERNAME}" >/dev/null 2>&1 || true; \
+    fi
+
 
 RUN rm -r /etc/ssh/ssh*key && \
     dpkg-reconfigure openssh-server

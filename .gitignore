@@ -92,6 +92,4 @@ includes
 *.tar.xz
 *.zip
 *.7z
-
-.vscode/settings.json
-.vscode/tasks.json
+bin/

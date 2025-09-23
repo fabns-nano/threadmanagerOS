@@ -4,6 +4,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.debug
+      args: # conserto de build para usar a imagem do registro local
+        SSHUSERNAME: root
+        DEBUG_SSH_PORT: "22"
     image: ${LOCAL_REGISTRY}:5002/torizon_os_firm-debug:${TAG}
     devices: 
       - /dev
@@ -23,7 +26,7 @@ services:
       - "gpio"
       - "dialout" # Group for serial ports like /dev/ttyACM* and /dev/ttyUSB*
       - "input"
-      - "spidev"
+      - "spidev"  
       - "i2cdev"
       - "pwm"
     stdin_open: true

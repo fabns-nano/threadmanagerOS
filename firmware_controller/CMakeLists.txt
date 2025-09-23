@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.16)
-project(ThreadManager)
+#cmake_minimum_required(VERSION 3.16)
+#project(ThreadManager)
 
 # Set default build type if not specified
 if(NOT CMAKE_BUILD_TYPE)
@@ -44,46 +44,26 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Create build and generated directories
 file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/generated_protos)
 
-# Find required packages
+# vcpkg include (optional — you can remove and use -DCMAKE_TOOLCHAIN_FILE on cmake commandline)
+#include(/home/frodo/vcpkg/scripts/buildsystems/vcpkg.cmake)
+
+# ---------- packages ----------
 find_package(Protobuf REQUIRED)
 message(STATUS "Found Protobuf: ${Protobuf_VERSION}")
 find_package(gRPC REQUIRED)
 message(STATUS "Found gRPC: ${gRPC_VERSION}")
 find_package(PkgConfig REQUIRED)
-find_package(yaml-cpp REQUIRED)
-message(STATUS "Found yaml-cpp: ${yaml-cpp_VERSION}")
+# find_package(yaml-cpp REQUIRED)
+# message(STATUS "Found yaml-cpp: ${yaml-cpp_VERSION}")
 
 # Find GPIO library (assuming libgpiod)
 pkg_check_modules(GPIOD REQUIRED libgpiod)
 pkg_check_modules(GRPC REQUIRED grpc++ grpc)
 
+# Make the generated-protos dir visible globally
+include_directories(${CMAKE_BINARY_DIR}/generated_protos)
+include_directories(${CMAKE_BINARY_DIR}/generated_protos)
 
-# Include directories
-# include_directories(${CMAKE_SOURCE_DIR}/include)
-# include_directories(${CMAKE_BINARY_DIR}/generated_protos)
-            # # Function to recursively find all subdirectories
-            # function(get_all_subdirectories result_var directory)
-            #     file(GLOB_RECURSE all_files "${directory}/*")
-            #     set(subdirs)
-            #     foreach(file ${all_files})
-            #         if(IS_DIRECTORY ${file})
-            #             list(APPEND subdirs ${file})
-            #         endif()
-            #     endforeach()
-            #     set(${result_var} ${subdirs} PARENT_SCOPE)
-            # endfunction()
-
-            # # Get all subdirectories in include/
-            # get_all_subdirectories(INCLUDE_SUBDIRS ${CMAKE_SOURCE_DIR}/include)
-
-            # # Include the main include directory and ALL its subdirectories
-            # include_directories(${CMAKE_SOURCE_DIR}/include)
-            # foreach(subdir ${INCLUDE_SUBDIRS})
-            #     include_directories(${subdir})
-            # endforeach()
-
-            # # Include generated protobuf directories
-            # include_directories(${CMAKE_BINARY_DIR}/generated_protos)
 # Function to recursively find all subdirectories
 function(get_all_subdirectories result_var directory)
     file(GLOB_RECURSE all_files "${directory}/*")
@@ -97,40 +77,36 @@ function(get_all_subdirectories result_var directory)
 endfunction()
 
 # Get all subdirectories in include/
-get_all_subdirectories(INCLUDE_SUBDIRS ${CMAKE_SOURCE_DIR}/include)
+get_all_subdirectories(INCLUDE_SUBDIRS ${CMAKE_SOURCE_DIR}/firmware_controller/firmware_controller/include)
 
 # Debug: Print what we found
-message(STATUS "Main include directory: ${CMAKE_SOURCE_DIR}/include")
+message(STATUS "Main include directory: ${CMAKE_SOURCE_DIR}/firmware_controller/include")
 message(STATUS "Found include subdirectories:")
 foreach(subdir ${INCLUDE_SUBDIRS})
     message(STATUS "  - ${subdir}")
 endforeach()
 
 # Include the main include directory and ALL its subdirectories
-include_directories(${CMAKE_SOURCE_DIR}/include)
+include_directories(${CMAKE_SOURCE_DIR}/firmware_controller/include)
 foreach(subdir ${INCLUDE_SUBDIRS})
     include_directories(${subdir})
 endforeach()
 
-
-
-
 # Collect all source files
-file(GLOB_RECURSE SOURCES "${CMAKE_SOURCE_DIR}/src/*.cpp" "${CMAKE_SOURCE_DIR}/src/*.c")
-file(GLOB_RECURSE HEADERS "${CMAKE_SOURCE_DIR}/include/*.h" "${CMAKE_SOURCE_DIR}/include/*.hpp")
+file(GLOB_RECURSE SOURCES "${CMAKE_SOURCE_DIR}/firmware_controller/src/*.cpp" "${CMAKE_SOURCE_DIR}/firmware_controller/src/*.c")
+file(GLOB_RECURSE HEADERS "${CMAKE_SOURCE_DIR}/firmware_controller/include/*.h" "${CMAKE_SOURCE_DIR}/firmware_controller/include/*.hpp")
 
 # Initialize lists for generated files
 set(ALL_GENERATED_SOURCES)
 set(ALL_GENERATED_HEADERS)
 
 # Define the protobuf directories (from script)
-set(PROTO_DIRS "enumerations" "data_structures" "messages" "services") # "tests") # exclude tests when release
+set(PROTO_DIRS "enumerations" "data_structures" "messages" "services")
 
 # Process each directory exactly like script
 foreach(PROTO_DIR ${PROTO_DIRS})
-    set(PROTO_DIR_PATH "${CMAKE_SOURCE_DIR}/protobuf/${PROTO_DIR}")
+    set(PROTO_DIR_PATH "${CMAKE_SOURCE_DIR}/firmware_controller/protobuf/${PROTO_DIR}")
     
-    # Check if directory exists
     if(EXISTS ${PROTO_DIR_PATH} AND IS_DIRECTORY ${PROTO_DIR_PATH})
         message(STATUS "Processing protobuf directory: ${PROTO_DIR}")
         
@@ -158,14 +134,13 @@ foreach(PROTO_DIR ${PROTO_DIRS})
             set(PROTO_PATHS)
             foreach(OTHER_DIR ${PROTO_DIRS})
                 if(NOT ${OTHER_DIR} STREQUAL ${PROTO_DIR})
-                    list(APPEND PROTO_PATHS --proto_path=${CMAKE_SOURCE_DIR}/protobuf/${OTHER_DIR})
+                    list(APPEND PROTO_PATHS --proto_path=${CMAKE_SOURCE_DIR}/firmware_controller/protobuf/${OTHER_DIR})
                 endif()
             endforeach()
             # Add current directory as "." (this avoids the shadowing issue)
             list(APPEND PROTO_PATHS --proto_path=.)
             
             # Create custom command that exactly replicates script
-            # This compiles from within the source directory but outputs to generated_protos
             add_custom_command(
                 OUTPUT ${PROTO_CC} ${PROTO_H} ${GRPC_CC} ${GRPC_H}
                 COMMAND ${CMAKE_COMMAND} -E echo "Compiling ${PROTO_FILENAME} in ${PROTO_DIR}..."
@@ -190,59 +165,96 @@ add_custom_target(generate_protos
     COMMENT "Generating all protobuf and gRPC files"
 )
 
+# --- Build a proto library from generated sources (or pre-generated files) ---
+# Ensure each generated_protos subdirectory is on the include path so generated
+# files that do `#include "SomeImportedProto.pb.h"` are found.
+set(GENERATED_PROTO_SUBDIRS)
+foreach(_pd ${PROTO_DIRS})
+    list(APPEND GENERATED_PROTO_SUBDIRS "${CMAKE_BINARY_DIR}/generated_protos/${_pd}")
+endforeach()
+
+if(ALL_GENERATED_SOURCES)
+    add_library(proto_lib STATIC ${ALL_GENERATED_SOURCES} ${ALL_GENERATED_HEADERS})
+
+    # expose all generated-proto subdirs and protobuf includes
+    target_include_directories(proto_lib PUBLIC
+        ${CMAKE_BINARY_DIR}/generated_protos
+        ${GENERATED_PROTO_SUBDIRS}   # <-- important: adds enumerations/, data_structures/, ...
+        ${Protobuf_INCLUDE_DIRS}
+    )
+
+    # ensure generation happens before compiling the library
+    add_dependencies(proto_lib generate_protos)
+
+    # link proto_lib to protobuf and grpc so symbols are resolved
+    target_link_libraries(proto_lib PUBLIC
+        ${Protobuf_LIBRARIES}
+        gRPC::grpc++
+    )
+    set_target_properties(proto_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+else()
+    # Fallback: if pre-generated pb sources exist in source tree (protobuf/tests)
+    file(GLOB PREGEN_PROTO_SRCS "${CMAKE_SOURCE_DIR}/firmware_controller/protobuf/tests/*.pb.cc" "${CMAKE_SOURCE_DIR}/firmware_controller/protobuf/tests/*.grpc.pb.cc")
+    if(PREGEN_PROTO_SRCS)
+        add_library(proto_lib STATIC ${PREGEN_PROTO_SRCS})
+        target_include_directories(proto_lib PUBLIC
+            ${CMAKE_SOURCE_DIR}/firmware_controller/protobuf/tests
+            ${CMAKE_BINARY_DIR}/generated_protos
+            ${GENERATED_PROTO_SUBDIRS}
+            ${Protobuf_INCLUDE_DIRS}
+        )
+        target_link_libraries(proto_lib PUBLIC
+            ${Protobuf_LIBRARIES}
+            gRPC::grpc++
+        )
+        set_target_properties(proto_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    else()
+        message(WARNING "No generated proto sources and no pre-generated sources detected. proto_lib will not be created.")
+    endif()
+endif()
+
+# Also add generated subdirs to global include search (helps other targets too)
+foreach(_incdir IN LISTS GENERATED_PROTO_SUBDIRS)
+    include_directories(${_incdir})
+endforeach()
+
+
 # Create executable with all sources including generated ones
 add_executable(${PROJECT_NAME}
     ${SOURCES}
     ${ALL_GENERATED_SOURCES}
 )
 
-# Copy config directory to build directory
-# add_custom_command(TARGET ThreadManager POST_BUILD # if congig/ exists in root then its copied to build directory
-#     COMMAND ${CMAKE_COMMAND} -E copy_directory
-#     ${CMAKE_SOURCE_DIR}/config
-#     ${CMAKE_BINARY_DIR}/config
-#     COMMENT "Copying config directory to build directory"
-# )
-
-# Alternative: Create a symlink instead of copying (Linux/Mac only)
-# add_custom_command(TARGET ThreadManager POST_BUILD
-#     COMMAND ${CMAKE_COMMAND} -E create_symlink
-#     ${CMAKE_SOURCE_DIR}/config
-#     ${CMAKE_BINARY_DIR}/config
-#     COMMENT "Creating symlink to config directory"
-# )
-
 # Make sure protobuf files are generated before building the executable
 add_dependencies(${PROJECT_NAME} generate_protos)
 
-# Add include directories for generated files (each subdirectory)
-# foreach(PROTO_DIR ${PROTO_DIRS})
-#     target_include_directories(${PROJECT_NAME} PRIVATE
-#         ${CMAKE_BINARY_DIR}/generated_protos/${PROTO_DIR}
-#     )
-# endforeach()
+# Link ThreadManager using keyword-style signature (consistent)
+target_link_libraries(${PROJECT_NAME} PRIVATE
+    ${Protobuf_LIBRARIES}
+    ${GRPC_LIBRARIES}
+    ${GPIOD_LIBRARIES}
+    # yaml-cpp
+)
+
+# If proto_lib exists, link ThreadManager to it (still keyword form)
+if(TARGET proto_lib)
+    target_link_libraries(${PROJECT_NAME} PRIVATE proto_lib)
+endif()
+
 # Add include directories for generated files (each subdirectory)
 foreach(PROTO_DIR ${PROTO_DIRS})
-    target_include_directories(ThreadManager PRIVATE
+    target_include_directories(${PROJECT_NAME} PRIVATE
         ${CMAKE_BINARY_DIR}/generated_protos/${PROTO_DIR}
     )
 endforeach()
 
 # Add ALL include subdirectories to the target as well
-target_include_directories(ThreadManager PRIVATE
-    ${CMAKE_SOURCE_DIR}/include
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_SOURCE_DIR}/firmware_controller/include
     ${INCLUDE_SUBDIRS}
 )
 
-# Link libraries using pkg-config results
-target_link_libraries(${PROJECT_NAME}
-    ${Protobuf_LIBRARIES}
-    ${GRPC_LIBRARIES}
-    ${GPIOD_LIBRARIES}
-    yaml-cpp::yaml-cpp
-)
-
-# Include directories for all libraries
+# Include directories for external libs (pkg-config)
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${Protobuf_INCLUDE_DIRS}
     ${GRPC_INCLUDE_DIRS}
@@ -254,8 +266,5 @@ target_compile_options(${PROJECT_NAME} PRIVATE
     ${GPIOD_CFLAGS_OTHER}
 )
 
-# Print information
-# message(STATUS "Protobuf directories: ${PROTO_DIRS}")
-# message(STATUS "Source files will be compiled from: ${CMAKE_SOURCE_DIR}/src/")
-# message(STATUS "Headers will be included from: ${CMAKE_SOURCE_DIR}/include/")
-# message(STATUS "Generated files will be placed in: ${CMAKE_BINARY_DIR}/generated_protos/")
+# After all the global setup (packages, generated_protos target, includes, etc.)
+add_subdirectory(tests)

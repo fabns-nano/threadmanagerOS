@@ -67,4 +67,6 @@ RUN apt-get -q -y update && \
 
 USER torizon
 
-WORKDIR ${APP_ROOT}
+# WORKDIR ${APP_ROOT}
+WORKDIR /workspace
+
