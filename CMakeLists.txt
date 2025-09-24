@@ -17,3 +17,12 @@ RUNTIME_OUTPUT_DIRECTORY "../../bin"
 ARCHIVE_OUTPUT_DIRECTORY "../../lib"
 LIBRARY_OUTPUT_DIRECTORY "../../lib"
 )
+# "label": "deploy-torizon-arm64",
+#             "detail": "",
+#             "hide": true,
+#             "command": "sh",
+#             "type": "process",
+#             "args": [
+#             "-c",
+#             "cp ./firmware_controller/global_config.cfg ${workspaceFolder}/build-arm64/bin/global_config.cfg && rsync -P -av -e 'ssh -p ${config:torizon_debug_ssh_port} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' '${workspaceFolder}/build-arm64/bin/' '${config:torizon_run_as}@${config:torizon_ip}:${config:torizon_app_root}'"
+
