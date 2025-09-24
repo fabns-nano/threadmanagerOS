@@ -28,7 +28,7 @@ class StepperMotor {
   enum Direction { kClockwise, kAnticlockwise };
 
   Gpio m_gpio_CLK;
-  Gpio m_gpio_DIR;
+  Gpio m_gpio_DIR;  // set dir
   Gpio m_gpio_EN;
   Gpio m_gpio_CTRL;
   Gpio m_gpio_RST;

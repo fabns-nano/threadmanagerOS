@@ -169,7 +169,7 @@
             "type": "process",
             "args": [
             "-c",
-            "cp ./firmware_controller/global_config.cfg ${workspaceFolder}/bin/global_config.cfg && rsync -P -av -e 'ssh -p ${config:torizon_debug_ssh_port} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' '${workspaceFolder}/bin/' '${config:torizon_run_as}@${config:torizon_ip}:${config:torizon_app_root}'"
+            "rsync -P -av -e 'ssh -p ${config:torizon_debug_ssh_port} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' '${workspaceFolder}/build-arm64/bin/' '${config:torizon_run_as}@${config:torizon_ip}:${config:torizon_app_root}'"
             ],
             "dependsOn": [
                 "validate-settings",

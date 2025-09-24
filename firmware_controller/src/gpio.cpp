@@ -1,10 +1,10 @@
 #include "gpio.h"
 
+#include <cmath>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
 #include <string>
-#include <cmath>
 
 /**
  * Dummy GPIO implementation for development/testing on non-target hardware
@@ -14,20 +14,23 @@
 // Dummy implementations for ELA namespace functions
 namespace ELA {
 int write(std::string path, std::string filename, std::string value) {
-    std::cout << "[ELA] Writing to " << path << "/" << filename << ": " << value << std::endl;
-    return 0;
+  std::cout << "[ELA] Writing to " << path << "/" << filename << ": " << value
+            << std::endl;
+  return 0;
 }
 
 int write(std::string path, std::string filename, int value) {
-    std::cout << "[ELA] Writing to " << path << "/" << filename << ": " << value << std::endl;
-    return 0;
+  std::cout << "[ELA] Writing to " << path << "/" << filename << ": " << value
+            << std::endl;
+  return 0;
 }
 
 std::string read(std::string path, std::string filename) {
-    std::cout << "[ELA] Reading from " << path << "/" << filename << ": dummy_value" << std::endl;
-    return "dummy_value";
+  std::cout << "[ELA] Reading from " << path << "/" << filename
+            << ": dummy_value" << std::endl;
+  return "dummy_value";
 }
-}
+}  // namespace ELA
 
 /**
  * The constructor will simulate setting up the states and exporting the pin.
@@ -48,8 +51,8 @@ Gpio::Gpio(const std::string& chip_name,
       m_line(nullptr),
       m_callbackFunction(nullptr),
       m_irq_fd(-1) {
-  
-  std::cout << "[GPIO] Opening chip '" << m_chip_name << "' line " << m_line_offset;
+  std::cout << "[GPIO] Opening chip '" << m_chip_name << "' line "
+            << m_line_offset;
   if (!m_custom_name.empty()) {
     std::cout << " ('" << m_custom_name << "')";
   }
@@ -84,13 +87,13 @@ Gpio::Gpio(unsigned int gpio_addr, const std::string& custom_name)
       m_line(nullptr),
       m_callbackFunction(nullptr),
       m_irq_fd(-1) {
-  
   // Simulate the address calculation
   int chip_bank = 0;
   bool build_error = false;
 
   if (((gpio_addr > kMaxGpioPin) || (gpio_addr < kMinGpioPin))) {
-    std::cout << "[GPIO] ERROR: GPIO address out of range: " << gpio_addr << std::endl;
+    std::cout << "[GPIO] ERROR: GPIO address out of range: " << gpio_addr
+              << std::endl;
     // build_error = true;
   }
 
@@ -102,8 +105,8 @@ Gpio::Gpio(unsigned int gpio_addr, const std::string& custom_name)
     m_chip_name = "gpiochip" + std::to_string(chip_bank);
     m_line_offset = (gpio_addr - 480 + 32 * chip_bank);
 
-    std::cout << "[GPIO] Calculated chip: " << m_chip_name << ", line: " << m_line_offset 
-              << " from address: " << gpio_addr;
+    std::cout << "[GPIO] Calculated chip: " << m_chip_name
+              << ", line: " << m_line_offset << " from address: " << gpio_addr;
     if (!m_custom_name.empty()) {
       std::cout << " ('" << m_custom_name << "')";
     }
@@ -116,8 +119,9 @@ Gpio::Gpio(unsigned int gpio_addr, const std::string& custom_name)
 }
 
 int Gpio::setDirection(Gpio::Direction dir) {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Setting direction to ";
-  
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Setting direction to ";
+
   switch (dir) {
     case Direction::kInput:
       std::cout << "INPUT";
@@ -141,8 +145,9 @@ int Gpio::setDirection(Gpio::Direction dir) {
 }
 
 int Gpio::setValue(Gpio::Value val) {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Setting value to ";
-  
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Setting value to ";
+
   switch (val) {
     case Gpio::Value::kLow:
       std::cout << "LOW";
@@ -161,8 +166,9 @@ int Gpio::setValue(Gpio::Value val) {
 }
 
 int Gpio::setEdgeType(Gpio::Edge val) {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Setting edge type to ";
-  
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Setting edge type to ";
+
   switch (val) {
     case Edge::kNone:
       std::cout << "NONE";
@@ -189,9 +195,10 @@ int Gpio::setEdgeType(Gpio::Edge val) {
 }
 
 int Gpio::setActiveLow(bool isLow) {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Setting active ";
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Setting active ";
   std::cout << (isLow ? "LOW" : "HIGH") << std::endl;
-  
+
   m_is_active_low = isLow;
   return 0;
 }
@@ -204,27 +211,31 @@ Gpio::Value Gpio::getValue() {
   // Simulate reading a value (alternates between HIGH and LOW for demo)
   static bool simulated_state = false;
   simulated_state = !simulated_state;
-  
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Reading value: ";
+
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Reading value: ";
   std::cout << (simulated_state ? "HIGH" : "LOW") << std::endl;
-  
+
   return simulated_state ? Value::kHigh : Value::kLow;
 }
 
 Gpio::Direction Gpio::getDirection() {
   // Simulate reading direction (defaults to INPUT for demo)
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Reading direction: INPUT" << std::endl;
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Reading direction: INPUT" << std::endl;
   return Direction::kInput;
 }
 
 int Gpio::toggleOutput() {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Toggling output" << std::endl;
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Toggling output" << std::endl;
   return 0;
 }
 
 int Gpio::configIrqHandler(Gpio::Edge edge) {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Configuring IRQ handler for ";
-  
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Configuring IRQ handler for ";
+
   switch (edge) {
     case Edge::kRising:
       std::cout << "RISING edge";
@@ -240,9 +251,9 @@ int Gpio::configIrqHandler(Gpio::Edge edge) {
       break;
   }
   std::cout << std::endl;
-  
+
   // Simulate successful configuration
-  m_irq_fd = 42; // dummy fd
+  m_irq_fd = 42;  // dummy fd
   m_poll_gpio.fd = m_irq_fd;
   m_poll_gpio.events = POLLIN;
   return 0;
@@ -251,18 +262,21 @@ int Gpio::configIrqHandler(Gpio::Edge edge) {
 int Gpio::getIrqTriggered() {
   // Simulate no interrupt triggered most of the time
   // You could modify this to simulate interrupts for testing
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Checking for IRQ trigger: ";
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Checking for IRQ trigger: ";
   std::cout << "No interrupt pending" << std::endl;
-  
-  return -1; // No interrupt
+
+  return -1;  // No interrupt
 }
 
 void Gpio::clearIrq() {
-  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Clearing IRQ" << std::endl;
+  std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+            << " - Clearing IRQ" << std::endl;
 }
 
 Gpio::~Gpio() {
   if (m_is_valid) {
-    std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset << " - Closing GPIO" << std::endl;
+    std::cout << "[GPIO] " << m_chip_name << ":" << m_line_offset
+              << " - Closing GPIO" << std::endl;
   }
 }

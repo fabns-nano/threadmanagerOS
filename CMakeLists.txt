@@ -5,6 +5,11 @@ DESCRIPTION "Controller Firmware" LANGUAGES CXX)
 
 # set cmake source dir as root folder
 set(CMAKE_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR aarch64)
+set(CMAKE_C_COMPILER   aarch64-linux-gnu-gcc)
+set(CMAKE_CXX_COMPILER aarch64-linux-gnu-g++)
+
 
 add_subdirectory(firmware_controller)
 
@@ -12,11 +17,19 @@ option(NAMO_ENUMERATIONS_ONLY "Build only enumerations" ON)
 
 set(CMAKE_SYSTEM_NAME Linux)
 
-set_target_properties(firmware_controller PROPERTIES
-RUNTIME_OUTPUT_DIRECTORY "../../bin"
-ARCHIVE_OUTPUT_DIRECTORY "../../lib"
-LIBRARY_OUTPUT_DIRECTORY "../../lib"
-)
+if(CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
+    set_target_properties(firmware_controller PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
+        ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
+        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib"
+    )
+else()
+    set_target_properties(firmware_controller PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin"
+        ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/lib"
+        LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/lib"
+    )
+endif()
 # "label": "deploy-torizon-arm64",
 #             "detail": "",
 #             "hide": true,

@@ -131,26 +131,50 @@ static constexpr int kLedStatus =
 /************************
  * Picomotor
  ************************/
-/* X1 - 03 | LSIO.GPIO0.IO09 */
+// /* X1 - 03 | LSIO.GPIO0.IO09 */
+// static constexpr int kPicoMotorDirGpioNumber{9};
+// static constexpr int kPicomotorDir =
+//     gpioMacro(kImx8GpioControllerGPIO0, kPicoMotorDirGpioNumber);
+
+// /* X1 - 05 | LSIO.GPIO0.IO12 */
+// static constexpr int kPicomotorClkGpioNumber{12};
+// static constexpr int kPicomotorClk =
+//     gpioMacro(kImx8GpioControllerGPIO0, kPicomotorClkGpioNumber);
+
+// /* X1 - 11 | LSIO.GPIO4.IO01 */
+// static constexpr int kPicomotorEnGpioNumber{1};
+// static constexpr int kPicomotorEn =
+//     gpioMacro(kImx8GpioControllerGPIO4, kPicomotorEnGpioNumber);
+
+// /* X1 - 13 | LSIO.GPIO4.IO02   */
+// static constexpr int kPicomotorFaultGpioNumber{2};
+// static constexpr int kPicomotorFault =
+//     gpioMacro(kImx8GpioControllerGPIO4, kPicomotorFaultGpioNumber);
+
+// clk
+static constexpr int kPicomotorClkGpioNumber{8};
+static constexpr int kPicomotorClk =
+    gpioMacro(kImx8GpioControllerGPIO0, kPicomotorClkGpioNumber);
+// dir
 static constexpr int kPicoMotorDirGpioNumber{9};
 static constexpr int kPicomotorDir =
     gpioMacro(kImx8GpioControllerGPIO0, kPicoMotorDirGpioNumber);
-
-/* X1 - 05 | LSIO.GPIO0.IO12 */
-static constexpr int kPicomotorClkGpioNumber{12};
-static constexpr int kPicomotorClk =
-    gpioMacro(kImx8GpioControllerGPIO0, kPicomotorClkGpioNumber);
-
-/* X1 - 11 | LSIO.GPIO4.IO01 */
-static constexpr int kPicomotorEnGpioNumber{1};
+// en
+static constexpr int kPicomotorEnGpioNumber{12};
 static constexpr int kPicomotorEn =
-    gpioMacro(kImx8GpioControllerGPIO4, kPicomotorEnGpioNumber);
-
-/* X1 - 13 | LSIO.GPIO4.IO02   */
-static constexpr int kPicomotorFaultGpioNumber{2};
-static constexpr int kPicomotorFault =
-    gpioMacro(kImx8GpioControllerGPIO4, kPicomotorFaultGpioNumber);
-
+    gpioMacro(kImx8GpioControllerGPIO0, kPicomotorEnGpioNumber);
+// ctrl
+static constexpr int kPicomotorCtrlGpioNumber{13};
+static constexpr int kPicomotorCtrl =
+    gpioMacro(kImx8GpioControllerGPIO0, kPicomotorCtrlGpioNumber);
+// rst
+static constexpr int kPicomotorRstGpioNumber{01};
+static constexpr int kPicomotorRst =
+    gpioMacro(kImx8GpioControllerGPIO4, kPicomotorRstGpioNumber);
+// mode
+static constexpr int kPicomotorModeGpioNumber{02};
+static constexpr int kPicomotorMode =
+    gpioMacro(kImx8GpioControllerGPIO4, kPicomotorModeGpioNumber);
 /************************
  * Side light
  ************************/
