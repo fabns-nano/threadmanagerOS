@@ -1,0 +1,8 @@
+{
+    "projectName": "thosfw",
+    "templateName": "cmakeConsole",
+    "containerName": "thosfw_docker",
+    "torizonOSMajor": "7",
+    "hasCustomFields": false,
+    "customFields": []
+}

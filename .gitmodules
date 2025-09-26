@@ -1,0 +1,3 @@
+[submodule "src/threadmanager"]
+	path = src/threadmanager
+	url = https://github.com/marcotulio956/thread.managerFABNS.git
