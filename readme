@@ -1,0 +1,5 @@
+### github
+cloning and including src/threadmanager submodule:
+git clone git@github.com:<yourusername>/<this-project>.git
+cd <this-project>
+git submodule update --init --recursive
