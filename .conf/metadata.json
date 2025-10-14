@@ -1,0 +1,8 @@
+{
+    "projectName": "threadmanagerOS",
+    "templateName": "cmakeConsole",
+    "containerName": "threadmanagercontainer",
+    "torizonOSMajor": "7",
+    "hasCustomFields": false,
+    "customFields": []
+}
