@@ -6,9 +6,54 @@ services:
     image: ${LOCAL_REGISTRY}:5002/threadmanagercontainer-debug:${TAG}
     ports:
       - ${DEBUG_SSH_PORT}:${DEBUG_SSH_PORT}
+      - "2230:2230"
+      - "43434:43434"
+      - "50000:50000"
+    devices: 
+      - /dev
+    cap_add:
+      - SYS_ADMIN
+      - SYS_TIME
+    volumes: # Ensure /sys is accessible if not covered by SYS_ADMIN implicit
+    - /sys:/sys
+    - /dev:/dev
+    - /run/systemd/journal:/run/systemd/journal
+    - /run/log/journal:/run/log/journal
+    group_add:
+      - "gpio"
+      - "dialout" # Group for serial ports like /dev/ttyACM* and /dev/ttyUSB*
+      - "input"
+      - "spidev"  
+      - "i2cdev"
+      - "pwm"
+    stdin_open: true
+    tty: true
 
   threadmanagercontainer:
     build:
       context: .
       dockerfile: Dockerfile
     image: ${DOCKER_LOGIN}/threadmanagercontainer:${TAG}
+    devices: 
+      - /dev
+    ports:
+      - "2230:2230"
+      - "43434:43434"
+      - "50000:50000"
+    cap_add:
+      - SYS_ADMIN
+      - SYS_TIME
+    volumes: # Ensure /sys is accessible if not covered by SYS_ADMIN implicit
+    - /sys:/sys
+    - /dev:/dev
+    - /run/systemd/journal:/run/systemd/journal
+    - /run/log/journal:/run/log/journal
+    group_add:
+      - "gpio"
+      - "dialout" 
+      - "input"
+      - "spidev"
+      - "i2cdev"
+      - "pwm"
+    stdin_open: true
+    tty: true

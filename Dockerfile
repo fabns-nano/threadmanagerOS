@@ -3,12 +3,12 @@ ARG BASE_VERSION=4
 ##
 # Board architecture
 ##
-ARG IMAGE_ARCH=
+ARG IMAGE_ARCH=arm64
 
 ##
 # Directory of the application inside container
 ##
-ARG APP_ROOT=
+ARG APP_ROOT=/app
 
 
 # BUILD ------------------------------------------------------------------------
@@ -22,7 +22,22 @@ RUN apt-get -q -y update && \
     apt-get -q -y install \
     cmake \
 # DO NOT REMOVE THIS LABEL: this is used for VS Code automation
-    # __torizon_packages_build_start__
+    # 
+    openssl:arm64 \
+    libprotobuf-dev:arm64 \
+    protobuf-compiler:arm64 \
+    libgrpc++-dev:arm64 \
+    libgrpc-dev:arm64 \
+    libc-ares-dev:arm64 \
+    protobuf-compiler-grpc:arm64 \
+    libconfig++-dev:arm64 \
+    nano:arm64 \
+    gpiod:arm64 \
+    libgpiod-dev:arm64 \
+    udev:arm64 \
+    htop:arm64 \
+    procps:arm64 \
+    libsystemd-dev:arm64 \
     # __torizon_packages_build_end__
 # DO NOT REMOVE THIS LABEL: this is used for VS Code automation
     && \
