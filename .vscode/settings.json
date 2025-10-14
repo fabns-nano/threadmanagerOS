@@ -80,7 +80,7 @@
     "torizon_login": "torizon",
     "torizon_psswd": "campoproximo",
     "torizon_ssh_port": "22",
-    "host_ip": "192.168.0.150",
+    "host_ip": "192.168.0.148",
     "torizon_workspace": "${workspaceFolder}",
     "torizon_gpu": "-imx8",
     "torizon_arch": "aarch64",
@@ -92,17 +92,15 @@
     "tcb.version": "3.13.0",
     "torizon.gpuPrefixRC": true,
     "terminal.integrated.defaultProfile.linux": "bash",
-
     "docker_registry": "registry-1.docker.io",
     "docker_login": "logins01",
     "docker_password": "secret",
-
     "containers.environment": {
-        "DOCKER_HOST": "tcp://192.168.0.228:2375",
+        "DOCKER_HOST": "tcp://192.168.0.104:2375",
         "DEBUG_SSH_PORT": "2230",
         "DEBUG_PORT1": "",
         "DEBUG_PORT2": "",
         "DEBUG_PORT3": ""
     },
-    "torizon_ip": "192.168.0.228"
+    "torizon_ip": "192.168.0.104"
 }

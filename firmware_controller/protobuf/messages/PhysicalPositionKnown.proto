@@ -1,9 +1,0 @@
-/** Definition of the PhysicalPositionKnown messages. */
- syntax = "proto3";
- package NamoComm;
-
- /* The PhysicalPositionKnown message is used to send the 
- * information if the physical position of the device is known.*/
-message PhysicalPositionKnown {
-    bool isKnown = 1;
-  }
